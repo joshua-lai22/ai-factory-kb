@@ -150,6 +150,97 @@ E-W 每一條連線都由三樣東西組成：伺服器端收發器、光纖、�
 2. **接頭研磨方式。** 這一代用的是 MPO-12/APC，接頭外殼是綠色。機房裡常見的 40G、100G SR4 光纖是 UPC 接頭，兩者不相容。
 3. **光纖種類與距離。** 多模光纖，OM4 最長 50 m，OM3 最長 30 m。跨機櫃或跨排時要先量實際走線長度，再決定 5、7 或 10 m。
 
+### 實體長什麼樣子 { #look }
+
+多數人沒有親手拿過這些元件。以下是自繪的示意圖，重點放在分辨方式。
+
+<div class="kb"><div class="fig"><svg viewBox="0 0 900 215" role="img" aria-labelledby="f3t f3d">
+<title id="f3t">Finned top 與 flat top 收發器的側面示意</title>
+<desc id="f3d">左邊是 finned top：收發器本體上方有一排散熱鰭片，用在 SN5610 交換器端。右邊是 flat top：頂部平整，用在 SR680a V4 伺服器端。兩者前端都有光纖孔與拉環，後端是插入 cage 的金手指。</desc>
+<text class="t" x="50" y="40">Finned top</text>
+<text class="s" x="50" y="60">頂部有散熱鰭片 · 交換器端（SN5610）· CB2U</text>
+<rect class="tab" x="40" y="128" width="32" height="8" rx="3"/>
+<rect class="box" x="70" y="116" width="20" height="32" rx="2"/>
+<rect class="box" x="90" y="110" width="280" height="44" rx="3"/>
+<rect class="grp" x="370" y="124" width="26" height="14"/>
+<rect class="fin" x="182" y="92" width="8" height="18"/>
+<rect class="fin" x="200" y="92" width="8" height="18"/>
+<rect class="fin" x="218" y="92" width="8" height="18"/>
+<rect class="fin" x="236" y="92" width="8" height="18"/>
+<rect class="fin" x="254" y="92" width="8" height="18"/>
+<rect class="fin" x="272" y="92" width="8" height="18"/>
+<rect class="fin" x="290" y="92" width="8" height="18"/>
+<rect class="fin" x="308" y="92" width="8" height="18"/>
+<rect class="fin" x="326" y="92" width="8" height="18"/>
+<rect class="fin" x="344" y="92" width="8" height="18"/>
+<text class="s" x="182" y="84">散熱鰭片</text>
+<text class="s" x="40" y="182">拉環與光纖孔</text>
+<text class="s" x="300" y="182">金手指，插入 cage</text>
+<text class="t" x="500" y="40">Flat top</text>
+<text class="s" x="500" y="60">頂部平整 · 伺服器端（SR680a V4）· BQMJ</text>
+<rect class="tab" x="490" y="128" width="32" height="8" rx="3"/>
+<rect class="box" x="520" y="116" width="20" height="32" rx="2"/>
+<rect class="box" x="540" y="110" width="280" height="44" rx="3"/>
+<rect class="grp" x="820" y="124" width="26" height="14"/>
+<text class="s" x="490" y="182">拉環與光纖孔</text>
+<text class="s" x="750" y="182">金手指，插入 cage</text>
+</svg></div></div>
+
+圖 3：finned top 與 flat top 的側面。SN5610 的 cage 靠收發器自己的鰭片散熱，所以交換器端用 finned top。伺服器端的 cage 自帶散熱片，所以用 flat top。
+
+<div class="kb"><div class="fig"><svg viewBox="0 0 900 250" role="img" aria-labelledby="f4t f4d">
+<title id="f4t">MPO-12/APC 接頭正面與 twin-port 收發器正面示意</title>
+<desc id="f4d">左邊是 MPO-12/APC 光纖接頭的正面：綠色外殼，上方有定位鍵，中間一排 12 個光纖位置，兩側各 4 條使用，中間 4 條不使用，最外側是兩個定位孔。右邊是 twin-port 收發器的正面：並排兩個直立的 MPO 孔，每個孔走一條 400G。</desc>
+<text class="t" x="40" y="36">MPO-12/APC 光纖接頭正面</text>
+<rect class="box" x="190" y="58" width="60" height="14" rx="2"/>
+<text class="s" x="258" y="68">定位鍵</text>
+<rect class="box b-apc" x="40" y="70" width="360" height="110" rx="8"/>
+<rect class="grp" x="70" y="100" width="300" height="50" rx="4"/>
+<circle class="hole" cx="92" cy="125" r="8"/>
+<circle class="hole" cx="348" cy="125" r="8"/>
+<circle class="dot" cx="125.0" cy="125" r="5"/>
+<circle class="dot" cx="142.3" cy="125" r="5"/>
+<circle class="dot" cx="159.5" cy="125" r="5"/>
+<circle class="dot" cx="176.8" cy="125" r="5"/>
+<circle class="dot-off" cx="194.1" cy="125" r="5"/>
+<circle class="dot-off" cx="211.4" cy="125" r="5"/>
+<circle class="dot-off" cx="228.6" cy="125" r="5"/>
+<circle class="dot-off" cx="245.9" cy="125" r="5"/>
+<circle class="dot" cx="263.2" cy="125" r="5"/>
+<circle class="dot" cx="280.5" cy="125" r="5"/>
+<circle class="dot" cx="297.7" cy="125" r="5"/>
+<circle class="dot" cx="315.0" cy="125" r="5"/>
+<text class="s" x="151" y="170" text-anchor="middle">4 條傳送</text>
+<text class="s" x="220" y="170" text-anchor="middle">4 條不使用</text>
+<text class="s" x="289" y="170" text-anchor="middle">4 條接收</text>
+<text class="s" x="40" y="204">綠色外殼代表 APC 斜角研磨，兩側圓孔是定位孔</text>
+<text class="s" x="40" y="222">多模光纖線是水藍色，拉環是棕褐色</text>
+<text class="t" x="500" y="36">Twin-port 收發器正面</text>
+<rect class="box" x="540" y="70" width="240" height="110" rx="6"/>
+<rect class="grp b-apc" x="580" y="84" width="56" height="82" rx="4"/>
+<text class="t" x="608" y="130" text-anchor="middle">400G</text>
+<rect class="grp b-apc" x="684" y="84" width="56" height="82" rx="4"/>
+<text class="t" x="712" y="130" text-anchor="middle">400G</text>
+<text class="s" x="500" y="204">一顆收發器有兩個直立的 MPO 孔，各走一條 400G</text>
+<text class="s" x="500" y="222">接線前先確認哪一個是 Port 1、哪一個是 Port 2</text>
+</svg></div></div>
+
+圖 4：左邊是光纖接頭的正面，右邊是 twin-port 收發器的正面。
+
+**插上 SN5610 之後。** SN5610 正面有 64 個 OSFP cage。每個 cage 插一顆 finned top 收發器，就變成兩個 400G 光纖孔，所以一台 SN5610 最多有 128 個 400G 連接埠。每個孔各接一條 MPO-12/APC 光纖，接頭的定位鍵對準才插得進去。
+
+**安裝時的三個習慣。**
+
+- 防塵蓋留著。收發器或光纖沒接線時都要蓋回去。
+- 插入前清潔接頭端面。多數連線問題來自端面髒污。
+- 接在同一顆 twin-port 收發器上的兩條光纖，要用同一種規格。
+
+**想看實體照片。** 原廠文件有清楚的照片與尺寸圖：
+
+- [NVIDIA MMA4Z00-NS 產品頁](https://docs.nvidia.com/networking/display/800gmma4z00ns)：finned top 與 flat top 的實體照片。
+- [NVIDIA MMA4Z00-NS 規格頁](https://networking-docs.nvidia.com/800gmma4z00ns/specifications)：MPO-12/APC 接頭照片與收發器三視圖。
+- [Lenovo Press LP2286](https://lenovopress.lenovo.com/lp2286-lenovo-hybrid-ai-289-platform-guide)：Figure 9 是 dual-plane 的接線圖，Figure 12 是 SR680a V4 的機身照片。
+
 ## 從 1 台到 16 台，要準備什麼 { #scale }
 
 4 個節點是一個 SU（Scalable Unit），也就是 32 顆 GPU。選擇節點數，看兩台 SN5610 的做法需要多少料。
@@ -194,6 +285,71 @@ Lenovo Press 的標準設計從 1 SU 起就是四台 SN5610。台灣多數案子
 | 擴充上限 | 4 SU 內不需要 spine；加 leaf 與 spine 可到 8 SU，最大 32 SU | 4 SU（16 節點、128 顆 GPU），兩台的 64 個 cage 全部用完 |
 | 超過上限時 | 加交換器，既有接線大致不動 | 要改成標準設計並重新佈線 |
 | 適合 | 確定會超過 4 SU，或不能接受頻寬減半 | 1 到 2 SU 起步，重視初期成本 |
+
+## 情境：400G 與 800G 節點混用 { #mixed }
+
+客戶手上常常不只一代 GPU。H200、B200 世代的節點（例如 SR680a V3）用的是 8 張單埠 400G 網卡，可能是 ConnectX-7 或 BlueField-3 B3140H，接頭是 QSFP112。B300 節點則是 8 個 800G 的 twin-port cage。兩種節點可以接在同一組 SN5610 上。
+
+<div class="kb"><div class="fig"><svg viewBox="0 0 900 300" role="img" aria-labelledby="f5t f5d">
+<title id="f5t">400G 節點與 800G 節點共用兩台 SN5610</title>
+<desc id="f5d">左邊的 400G 節點有 8 張單埠網卡，單數網卡接 SN5610 一號機，雙數網卡接二號機。右邊的 800G 節點有 8 個 twin-port cage，每個 cage 的 Port 1 接一號機，Port 2 接二號機。</desc>
+<rect class="box" x="350" y="40" width="200" height="70" rx="6"/>
+<text class="t" x="450" y="71" text-anchor="middle">SN5610 #1</text>
+<text class="s" x="450" y="91" text-anchor="middle">交換器端 CB2U</text>
+<rect class="box" x="350" y="190" width="200" height="70" rx="6"/>
+<text class="t" x="450" y="221" text-anchor="middle">SN5610 #2</text>
+<text class="s" x="450" y="241" text-anchor="middle">交換器端 CB2U</text>
+<rect class="grp" x="20" y="85" width="200" height="130" rx="6"/>
+<text class="t" x="36" y="112">400G 節點</text>
+<text class="s" x="36" y="132">H200 或 B200</text>
+<text class="s" x="36" y="158">8× 單埠 400G 網卡</text>
+<text class="s" x="36" y="176">QSFP112 · BQJZ</text>
+<text class="s" x="36" y="200">每顆 GPU 400G</text>
+<rect class="grp" x="680" y="85" width="200" height="130" rx="6"/>
+<text class="t" x="696" y="112">800G 節點</text>
+<text class="s" x="696" y="132">B300</text>
+<text class="s" x="696" y="158">8× twin-port cage</text>
+<text class="s" x="696" y="176">OSFP · BQMJ</text>
+<text class="s" x="696" y="200">每顆 GPU 800G</text>
+<path class="l l-ink" d="M220 125C290 125 290 75 350 75"/>
+<path class="l l-ink" d="M220 175C290 175 290 225 350 225"/>
+<text class="s" x="232" y="146">單數網卡 → #1</text>
+<text class="s" x="232" y="164">雙數網卡 → #2</text>
+<path class="l l-p1" d="M680 125C610 125 610 75 550 75"/>
+<path class="l l-p2" d="M680 175C610 175 610 225 550 225"/>
+<text class="s" x="566" y="146">Port 1 → #1</text>
+<text class="s" x="566" y="164">Port 2 → #2</text>
+</svg></div></div>
+
+圖 5：兩代節點共用兩台 SN5610。交換器端的收發器與光纖完全相同，差別在伺服器端。
+
+### 哪些可以共用
+
+- **交換器。** 同一台 SN5610 可以同時接兩種節點。
+- **交換器端收發器。** 同一顆 `CB2U`。它的兩個 400G 孔各自獨立，一個孔可以接 800G 節點，另一個孔可以接 400G 節點。
+- **光纖。** 都是 MPO-12/APC 多模光纖（`BQJP` `BQJQ` `BQJR`）。
+
+### 哪些不一樣
+
+| | 400G 節點（H200、B200） | 800G 節點（B300） |
+|---|---|---|
+| GPU 網路介面 | 8 張單埠 400G 網卡，QSFP112 | 8 個 twin-port cage，OSFP |
+| 伺服器端收發器 | `BQJZ`，單埠，每節點 8 顆 | `BQMJ`，twin-port flat top，每節點 8 顆 |
+| 每節點 E-W 光纖 | 8 條 | 16 條 |
+| 每節點交換器端收發器 | 4 顆 | 8 顆 |
+| 每台 SN5610 佔用的 cage | 2 個 | 4 個 |
+| 接法 | 單數網卡接 #1，雙數網卡接 #2 | 每個 cage 的 Port 1 接 #1，Port 2 接 #2 |
+| 每顆 GPU 的頻寬 | 400G | 800G |
+
+### 規劃時要注意
+
+1. **重新算 cage。** 400G 節點在每台 SN5610 用 2 個 cage，800G 節點用 4 個。例如一台 B200 加一台 B300，每台 SN5610 用掉 6 個 cage。
+2. **伺服器端收發器不能互換。** `BQJZ` 是 QSFP112 單埠，`BQMJ` 是 OSFP twin-port，外型與孔數都不同，訂料時要按節點分開算。
+3. **先決定兩代 GPU 怎麼用。** 各自成為一個資源池最單純，兩代節點只是共用交換器。如果要讓同一個訓練工作跨兩代節點，網路的劃分要另外設計。
+4. **交換器之間的互連。** Lenovo Press 的 400G 標準設計在兩台 leaf 之間有互連，兩台 SN5610 的 800G dual-plane 則沒有。混用時要不要互連、怎麼跟 dual-plane 並存，需要逐案設計。
+
+!!! note "這一段的查證範圍"
+    可共用的元件、各節點的料件數量與接法，已對照 Lenovo Press LP2286 與 NVIDIA 收發器文件。第 3、4 點牽涉 plane 與互連的細部設計，請逐案與原廠確認。
 
 ## N-S：一定要用 DPU 嗎 { #ns }
 
@@ -256,4 +412,4 @@ Lenovo Press 的標準設計從 1 SU 起就是四台 SN5610。台灣多數案子
 
 ---
 
-草稿 v0.1，2026-11-27。依 Lenovo Press LP2286（2026-09-09 版）與台灣地區的規劃經驗整理。
+草稿 v0.2，2026-11-27。依 Lenovo Press LP2286（2026-09-09 版）與台灣地區的規劃經驗整理。

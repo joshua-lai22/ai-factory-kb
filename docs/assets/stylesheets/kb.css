@@ -1,6 +1,6 @@
 /* 四張網路各有固定顏色與線型；其餘顏色跟著 Material 主題走 */
-:root, [data-md-color-scheme="default"] { --kb-p1:#c2263c; --kb-p2:#6541b8; --kb-ns:#0d7a83; --kb-oob:#6c7180; }
-[data-md-color-scheme="slate"] { --kb-p1:#ff7083; --kb-p2:#b596ff; --kb-ns:#55c6ce; --kb-oob:#9da2b0; }
+:root, [data-md-color-scheme="default"] { --kb-p1:#c2263c; --kb-p2:#6541b8; --kb-ns:#0d7a83; --kb-oob:#6c7180; --kb-apc:#1f8a4c; --kb-tab:#b08a5a; }
+[data-md-color-scheme="slate"] { --kb-p1:#ff7083; --kb-p2:#b596ff; --kb-ns:#55c6ce; --kb-oob:#9da2b0; --kb-apc:#5fd08a; --kb-tab:#d2b48c; }
 .md-typeset .kb { --ink:var(--md-default-fg-color); --muted:var(--md-default-fg-color--light);
   --line:var(--md-default-fg-color--lighter); --surface:var(--md-default-bg-color); --soft:var(--md-code-bg-color); margin:1em 0; }
 .md-typeset .kb .fig { background:var(--surface); border:1px solid var(--line); border-radius:6px; overflow-x:auto; }
@@ -43,3 +43,9 @@
 .md-typeset .kb table.kb-table .num { text-align:right; font-variant-numeric:tabular-nums; font-family:var(--md-code-font-family); }
 .md-typeset .kb .pn { font-family:var(--md-code-font-family); font-size:.9em; background:var(--soft); padding:1px 6px; border-radius:3px; white-space:nowrap; }
 .md-typeset .kb .note { font-size:.7rem; color:var(--muted); margin:0; }
+.kb svg .b-apc { stroke:var(--kb-apc); stroke-width:3; }
+.kb svg .fin { fill:var(--muted); }
+.kb svg .tab { fill:var(--kb-tab); }
+.kb svg .dot { fill:var(--ink); }
+.kb svg .dot-off { fill:none; stroke:var(--muted); stroke-width:1.5; }
+.kb svg .hole { fill:var(--surface); stroke:var(--muted); stroke-width:1.5; }
