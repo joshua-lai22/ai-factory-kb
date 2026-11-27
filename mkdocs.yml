@@ -1,0 +1,69 @@
+site_name: Hybrid AI Factory 知識庫
+site_description: 台灣地區 AI Factory 規劃經驗整理。個人筆記，非原廠官方文件。
+site_url: https://joshua-lai22.github.io/ai-factory-kb/
+copyright: 個人經驗整理，非 Lenovo 官方文件。規格與料號以 Lenovo Press 為準。
+
+theme:
+  name: material
+  language: zh-TW
+  font:
+    text: Noto Sans TC
+    code: IBM Plex Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: 切換為深色
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: 切換為淺色
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+extra_css:
+  - assets/stylesheets/kb.css
+extra_javascript:
+  - assets/javascripts/sizer.js
+
+nav:
+  - 首頁: index.md
+  - Hybrid AI 289:
+      - 0. 什麼是 Hybrid AI 289: 289/overview.md
+      - 1. Use case 與 AI workload: 289/workload.md
+      - 2. 模型選擇與 LLM sizing: 289/llm-sizing.md
+      - 3. 算力：289 節點: 289/compute.md
+      - 4. 網路: 289/network.md
+      - 5. 儲存: 289/storage.md
+      - 6. 電力與機櫃: 289/power-rack.md
+      - 7. 散熱: 289/cooling.md
+      - 8. 軟體平台: 289/software.md
+      - 9. 由小到大的擴展路徑: 289/scaling.md
+      - 10. 匿名參考架構: 289/reference-architectures.md
+      - 11. 常見問題: 289/faq.md
