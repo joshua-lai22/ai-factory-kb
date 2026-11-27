@@ -82,7 +82,7 @@
 
 ## E-W：一個網路孔為什麼要接兩台交換器 { #dual-plane }
 
-SR680a V4 的 HGX B300 主機板內建 8 個 ConnectX-8，對應後方 slot 9 到 16 的 8 個 OSFP cage，每個 cage 是 800G。800G 不是一條線，而是兩條 400G。插進 cage 的 twin-port 收發器上有兩個光纖孔，Port 1 一律接 Plane 1，Port 2 一律接 Plane 2。
+SR680a V4 的 HGX B300 主機板內建 8 個 ConnectX-8，對應 slot 9 到 16 的 8 個 OSFP cage，接線都在機身前方，每個 cage 是 800G。800G 不是一條線，而是兩條 400G。插進 cage 的 twin-port 收發器上有兩個光纖孔，Port 1 一律接 Plane 1，Port 2 一律接 Plane 2。
 
 <div class="kb"><div class="fig"><svg viewBox="0 0 900 300" role="img" aria-labelledby="cab-t cab-d">
 <title id="cab-t">一個 OSFP cage 的接線方式</title>
@@ -374,10 +374,9 @@ Lenovo Press 的標準設計從 1 SU 起就是四台 SN5610。台灣多數案子
 
 ## 規劃實例 { #case }
 
-!!! warning "示意內容"
-    這一段是版型示範，之後換成去識別化的實際案例。
+以 1 SU 為例，把這一章的選擇放在一起看。這是彙整多個規劃案的典型做法，完整的架構見[匿名參考架構](reference-architectures.md#medium)。
 
-**某科技製造業，4 節點級。** 內部單一團隊使用，沒有多租戶需求，先建 1 SU。
+**情境。** 4 個節點，內部單一團隊使用，沒有多租戶需求。
 
 **選擇。** E-W 用兩台 SN5610 的 dual-plane。N-S 不配 DPU，改用 100G 網卡接獨立的 100GbE 交換器，ONTAP 儲存與 service node 接在同一台。OOB 沿用既有的 1GbE 管理交換器。
 
@@ -412,4 +411,4 @@ Lenovo Press 的標準設計從 1 SU 起就是四台 SN5610。台灣多數案子
 
 ---
 
-草稿 v0.2，2026-11-27。依 Lenovo Press LP2286（2026-09-09 版）與台灣地區的規劃經驗整理。
+草稿 v0.3，2026-11-27。依 Lenovo Press LP2286（2026-09-09 版）與台灣地區的規劃經驗整理。

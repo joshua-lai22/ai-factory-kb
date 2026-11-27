@@ -31,6 +31,9 @@ theme:
     - toc.follow
     - search.highlight
 
+validation:
+  anchors: warn
+
 plugins:
   - search
 
@@ -51,6 +54,7 @@ extra_css:
   - assets/stylesheets/kb.css
 extra_javascript:
   - assets/javascripts/sizer.js
+  - assets/javascripts/embed.js
 
 nav:
   - 首頁: index.md

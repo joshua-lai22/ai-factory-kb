@@ -49,3 +49,7 @@
 .kb svg .dot { fill:var(--ink); }
 .kb svg .dot-off { fill:none; stroke:var(--muted); stroke-width:1.5; }
 .kb svg .hole { fill:var(--surface); stroke:var(--muted); stroke-width:1.5; }
+/* 內嵌工具：寬版頁面與自動高度的 iframe */
+body:has(.kb-wide) .md-grid { max-width:76rem; }
+.md-typeset iframe.kb-embed { display:block; width:100%; min-height:640px; border:1px solid var(--md-default-fg-color--lightest); border-radius:6px; background:var(--md-default-bg-color); }
+.md-typeset .kb-embed-note { font-size:.7rem; color:var(--md-default-fg-color--light); margin:.5em 0 1.4em; }
