@@ -1,0 +1,1828 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="台灣地區 AI Factory 規劃經驗整理。個人筆記，非原廠官方文件。">
+      
+      
+      
+        <link rel="canonical" href="https://joshua-lai22.github.io/ai-factory-kb/289/network/">
+      
+      
+        <link rel="prev" href="../compute/">
+      
+      
+        <link rel="next" href="../storage/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>4. 網路 - Hybrid AI Factory 知識庫</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+TC:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans TC";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/kb.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="AI Factory KB">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#網路四張網路怎麼分工怎麼接" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="Hybrid AI Factory 知識庫" class="md-header__button md-logo" aria-label="Hybrid AI Factory 知識庫" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hybrid AI Factory 知識庫
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. 網路
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="red"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="red"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Hybrid AI Factory 知識庫" class="md-nav__button md-logo" aria-label="Hybrid AI Factory 知識庫" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Hybrid AI Factory 知識庫
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid AI 289
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hybrid AI 289
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 什麼是 Hybrid AI 289
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Use case 與 AI workload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 模型選擇與 LLM sizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 算力：289 節點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 網路
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 網路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#客戶最常問的五件事" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        客戶最常問的五件事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四張網路總覽
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dual-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E-W：一個網路孔為什麼要接兩台交換器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E-W：一個網路孔為什麼要接兩台交換器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#設計原則" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設計原則
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        收發器與線材
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="收發器與線材">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#三個容易買錯的地方" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三個容易買錯的地方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#look" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        實體長什麼樣子
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        從 1 台到 16 台，要準備什麼
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="從 1 台到 16 台，要準備什麼">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#兩台還是四台-sn5610" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩台還是四台 SN5610
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        情境：400G 與 800G 節點混用
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="情境：400G 與 800G 節點混用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#哪些可以共用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些可以共用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#哪些不一樣" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些不一樣
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#規劃時要注意" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        規劃時要注意
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        N-S：一定要用 DPU 嗎
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OOB 管理網路
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        規劃實例
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常見問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸閱讀
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 儲存
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power-rack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 電力與機櫃
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 散熱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 軟體平台
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 由小到大的擴展路徑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 匿名參考架構
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#客戶最常問的五件事" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        客戶最常問的五件事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四張網路總覽
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dual-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E-W：一個網路孔為什麼要接兩台交換器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E-W：一個網路孔為什麼要接兩台交換器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#設計原則" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設計原則
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        收發器與線材
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="收發器與線材">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#三個容易買錯的地方" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三個容易買錯的地方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#look" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        實體長什麼樣子
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        從 1 台到 16 台，要準備什麼
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="從 1 台到 16 台，要準備什麼">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#兩台還是四台-sn5610" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩台還是四台 SN5610
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        情境：400G 與 800G 節點混用
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="情境：400G 與 800G 節點混用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#哪些可以共用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些可以共用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#哪些不一樣" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些不一樣
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#規劃時要注意" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        規劃時要注意
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        N-S：一定要用 DPU 嗎
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OOB 管理網路
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        規劃實例
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常見問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸閱讀
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="網路四張網路怎麼分工怎麼接">網路：四張網路怎麼分工、怎麼接<a class="headerlink" href="#網路四張網路怎麼分工怎麼接" title="Permanent link">&para;</a></h1>
+<p>一座 289 AI Factory 有三張實體網路：GPU 之間的 E-W、對外與對儲存的 N-S、帶外管理的 OOB。in-band 管理走在 N-S 上。這一章說明每一張網路用什麼交換器、什麼收發器、什麼線，以及從 1 台長到 16 台時要準備什麼。</p>
+<p>適用範圍：ThinkSystem SR680a V4、NVIDIA HGX B300、NVIDIA SN5610，只談 800G 版本。</p>
+<h2 id="客戶最常問的五件事">客戶最常問的五件事<a class="headerlink" href="#客戶最常問的五件事" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#overview">一台 GPU 伺服器為什麼有這麼多網路孔？</a></li>
+<li><a href="#dual-plane">一個網路孔為什麼要接兩台交換器？</a></li>
+<li><a href="#parts">收發器跟光纖要買哪一種？機房現有的線能用嗎？</a></li>
+<li><a href="#scale">先買幾台，之後加台要補什麼？</a></li>
+<li><a href="#ns">對外跟對儲存的網路，一定要用 DPU 嗎？</a></li>
+</ul>
+<h2 id="overview">四張網路總覽<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>289 的名字就是答案：每個節點 2 顆 CPU、8 顆 GPU、9 個網路介面。8 個介面給 GPU 用，1 個給 CPU 用。</p>
+<div class="kb"><div class="fig"><svg viewBox="0 0 900 450" role="img" aria-labelledby="topo-t topo-d">
+<title id="topo-t">289-800G 網路總覽，以 1 SU 為例</title>
+<desc id="topo-d">四台 SR680a V4 組成一個 SU。每個節點的 8 個 800G 介面拆成兩組 400G，分別接到兩台 SN5610，各為一個 plane。每個節點另有 2 條 100G 接到 N-S 交換器，儲存與 service node 也接在這台。管理埠接到 1GbE 管理交換器。</desc>
+<text class="s" x="585" y="22" text-anchor="middle">企業網路與使用者</text>
+<path class="l l-ns" d="M585 30V60"/>
+<rect class="box b-p1" x="40" y="60" width="190" height="70" rx="6"/>
+<text class="t" x="135" y="91" text-anchor="middle">SN5610 #1</text>
+<text class="s" x="135" y="111" text-anchor="middle">E-W · Plane 1</text>
+<rect class="box b-p2" x="250" y="60" width="190" height="70" rx="6"/>
+<text class="t" x="345" y="91" text-anchor="middle">SN5610 #2</text>
+<text class="s" x="345" y="111" text-anchor="middle">E-W · Plane 2</text>
+<rect class="box b-ns" x="490" y="60" width="190" height="70" rx="6"/>
+<text class="t" x="585" y="91" text-anchor="middle">100GbE 交換器</text>
+<text class="s" x="585" y="111" text-anchor="middle">N-S · 對外與儲存</text>
+<rect class="box b-oob" x="710" y="60" width="150" height="70" rx="6"/>
+<text class="t" x="785" y="91" text-anchor="middle">1GbE 管理交換器</text>
+<text class="s" x="785" y="111" text-anchor="middle">OOB</text>
+<path class="l l-p1" d="M135 250V130"/>
+<text class="t" x="147" y="186">Port 1 → Plane 1</text>
+<text class="s" x="147" y="204">每節點 8× 400G</text>
+<path class="l l-p2" d="M345 250V130"/>
+<text class="t" x="357" y="186">Port 2 → Plane 2</text>
+<text class="s" x="357" y="204">每節點 8× 400G</text>
+<path class="l l-ns" d="M585 250V130"/>
+<text class="s" x="597" y="204">每節點 2× 100G</text>
+<path class="l l-ns" d="M740 250V160H650V130"/>
+<text class="s" x="752" y="204">100G</text>
+<rect class="grp" x="40" y="250" width="640" height="120" rx="6"/>
+<text class="t" x="56" y="273">1 SU = 4× SR680a V4，共 32 顆 GPU</text>
+<rect class="box" x="56" y="284" width="140" height="70" rx="4"/>
+<text class="t" x="126" y="314" text-anchor="middle">節點 1</text>
+<text class="s" x="126" y="334" text-anchor="middle">8× HGX B300</text>
+<rect class="box" x="212" y="284" width="140" height="70" rx="4"/>
+<text class="t" x="282" y="314" text-anchor="middle">節點 2</text>
+<text class="s" x="282" y="334" text-anchor="middle">8× HGX B300</text>
+<rect class="box" x="368" y="284" width="140" height="70" rx="4"/>
+<text class="t" x="438" y="314" text-anchor="middle">節點 3</text>
+<text class="s" x="438" y="334" text-anchor="middle">8× HGX B300</text>
+<rect class="box" x="524" y="284" width="140" height="70" rx="4"/>
+<text class="t" x="594" y="314" text-anchor="middle">節點 4</text>
+<text class="s" x="594" y="334" text-anchor="middle">8× HGX B300</text>
+<rect class="grp" x="710" y="250" width="150" height="120" rx="6"/>
+<rect class="box" x="722" y="262" width="126" height="44" rx="4"/>
+<text class="t" x="785" y="289" text-anchor="middle">ONTAP 儲存</text>
+<rect class="box" x="722" y="314" width="126" height="44" rx="4"/>
+<text class="t" x="785" y="341" text-anchor="middle">Service node</text>
+<path class="l l-oob" d="M860 95H882V410H360V370"/>
+<path class="l l-oob" d="M785 410V370"/>
+<text class="s" x="372" y="433">OOB：每個節點的 XCC 與 1GbE 埠</text>
+</svg></div><ul class="legend">
+<li><svg viewBox="0 0 34 8"><path class="l l-p1" d="M2 4H32"/></svg>E-W Plane 1（400G）</li>
+<li><svg viewBox="0 0 34 8"><path class="l l-p2" d="M2 4H32"/></svg>E-W Plane 2（400G）</li>
+<li><svg viewBox="0 0 34 8"><path class="l l-ns" d="M2 4H32"/></svg>N-S（100G）</li>
+<li><svg viewBox="0 0 34 8"><path class="l l-oob" d="M2 4H32"/></svg>OOB（1GbE）</li>
+</ul></div>
+
+<p>圖 1：台灣 1 到 2 SU 規模常見的接法。E-W 用兩台 SN5610，N-S 用獨立的 100GbE 交換器。</p>
+<table>
+<thead>
+<tr>
+<th>網路</th>
+<th>負責什麼</th>
+<th>速率</th>
+<th>什麼時候用到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-W 運算網路</td>
+<td>不同節點的 GPU 互相交換資料</td>
+<td>每顆 GPU 800G（2× 400G）</td>
+<td>跨節點訓練與微調</td>
+</tr>
+<tr>
+<td>N-S 匯聚網路</td>
+<td>使用者連線、讀寫儲存、in-band 管理</td>
+<td>標準 2× 400G，精簡做法 2× 100G</td>
+<td>所有 workload</td>
+</tr>
+<tr>
+<td>OOB 管理網路</td>
+<td>XCC 遠端管理、交換器管理</td>
+<td>1GbE</td>
+<td>安裝、監控、故障排除</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dual-plane">E-W：一個網路孔為什麼要接兩台交換器<a class="headerlink" href="#dual-plane" title="Permanent link">&para;</a></h2>
+<p>SR680a V4 的 HGX B300 主機板內建 8 個 ConnectX-8，對應 slot 9 到 16 的 8 個 OSFP cage，接線都在機身前方，每個 cage 是 800G。800G 不是一條線，而是兩條 400G。插進 cage 的 twin-port 收發器上有兩個光纖孔，Port 1 一律接 Plane 1，Port 2 一律接 Plane 2。</p>
+<div class="kb"><div class="fig"><svg viewBox="0 0 900 300" role="img" aria-labelledby="cab-t cab-d">
+<title id="cab-t">一個 OSFP cage 的接線方式</title>
+<desc id="cab-d">伺服器的 ConnectX-8 OSFP cage 插入 flat top 的 twin-port 收發器。收發器的 Port 1 經 MPO-12/APC 多模光纖接到 SN5610 一號機，屬於 Plane 1。Port 2 接到 SN5610 二號機，屬於 Plane 2。交換器端使用 finned top 的 twin-port 收發器。</desc>
+<rect class="grp" x="20" y="30" width="200" height="240" rx="6"/>
+<text class="t" x="36" y="58">SR680a V4</text>
+<text class="s" x="36" y="78">slot 9–16，共 8 個 cage</text>
+<rect class="box" x="36" y="115" width="168" height="70" rx="4"/>
+<text class="t" x="120" y="146" text-anchor="middle">ConnectX-8 OSFP cage</text>
+<text class="s" x="120" y="166" text-anchor="middle">800G = 2× 400G</text>
+<text class="s" x="36" y="216">8 個 cage 的接法完全相同</text>
+<path class="l l-ink" d="M204 150H250"/>
+<rect class="box" x="250" y="85" width="180" height="130" rx="6"/>
+<text class="s" x="262" y="116">伺服器端</text>
+<text class="t" x="262" y="146">Twin-port 收發器</text>
+<text class="s" x="262" y="165">Flat top · BQMJ</text>
+<rect class="box b-p1" x="372" y="97" width="46" height="28" rx="4"/>
+<text class="t" x="395" y="116" text-anchor="middle">P1</text>
+<rect class="box b-p2" x="372" y="175" width="46" height="28" rx="4"/>
+<text class="t" x="395" y="194" text-anchor="middle">P2</text>
+<path class="l l-p1" d="M418 111C530 111 540 89 652 89"/>
+<path class="l l-p2" d="M418 189C530 189 540 219 652 219"/>
+<text class="t" x="440" y="82">Port 1 → Plane 1</text>
+<text class="s" x="440" y="146">MPO-12/APC 多模光纖</text>
+<text class="s" x="440" y="164">每條 400G</text>
+<text class="t" x="440" y="236">Port 2 → Plane 2</text>
+<rect class="grp" x="640" y="30" width="240" height="110" rx="6"/>
+<text class="t" x="652" y="54">SN5610 #1 · Plane 1</text>
+<rect class="box b-p1" x="652" y="64" width="150" height="50" rx="4"/>
+<text class="t" x="727" y="85" text-anchor="middle">Twin-port 收發器</text>
+<text class="s" x="727" y="103" text-anchor="middle">Finned top · CB2U</text>
+<text class="s" x="652" y="131">一個 cage 收 2 條 400G</text>
+<rect class="grp" x="640" y="160" width="240" height="110" rx="6"/>
+<text class="t" x="652" y="184">SN5610 #2 · Plane 2</text>
+<rect class="box b-p2" x="652" y="194" width="150" height="50" rx="4"/>
+<text class="t" x="727" y="215" text-anchor="middle">Twin-port 收發器</text>
+<text class="s" x="727" y="233" text-anchor="middle">Finned top · CB2U</text>
+<text class="s" x="652" y="261">一個 cage 收 2 條 400G</text>
+</svg></div></div>
+
+<p>圖 2：一個 cage 的接線。每個節點重複 8 次，所以每個節點有 16 條光纖，8 條到 Plane 1，8 條到 Plane 2。</p>
+<h3 id="設計原則">設計原則<a class="headerlink" href="#設計原則" title="Permanent link">&para;</a></h3>
+<ul>
+<li>兩個 plane 是兩張完全獨立的網路。分流由 ConnectX-8 處理，GPU 與應用程式不需要知道有兩個 plane，負載平衡由 NCCL 完成。</li>
+<li>任何一台交換器故障，另一個 plane 仍然可以運作，不會整座叢集停擺。</li>
+<li>接線規則只有一條：Port 1 到 Plane 1，Port 2 到 Plane 2。接反是現場最常見的錯誤。</li>
+<li>純推論的環境通常用不到 E-W。跨節點的訓練與微調才需要，而且每顆 GPU 至少要有 200G。</li>
+</ul>
+<h2 id="parts">收發器與線材<a class="headerlink" href="#parts" title="Permanent link">&para;</a></h2>
+<p>E-W 每一條連線都由三樣東西組成：伺服器端收發器、光纖、交換器端收發器。三樣都有容易買錯的地方。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>品項</th>
+<th>Feature code</th>
+<th style="text-align: right;">每節點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>伺服器端（ConnectX-8）</td>
+<td>NDRx2 OSFP800 多模 twin-port 收發器，flat top</td>
+<td><code>BQMJ</code></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>交換器端（SN5610）</td>
+<td>MMA4Z00-NS-T OSFP 多模 twin-port 收發器，finned top</td>
+<td><code>CB2U</code></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>光纖</td>
+<td>NDR 多模光纖，MPO-12/APC，5 / 7 / 10 m</td>
+<td><code>BQJP</code> <code>BQJQ</code> <code>BQJR</code></td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>數量只算 E-W。Lenovo Press 的標準配置另外含 N-S 用的 B3240 DPU，所以官方表格是每節點 9 顆交換器端收發器、18 條光纖。</p>
+<h3 id="三個容易買錯的地方">三個容易買錯的地方<a class="headerlink" href="#三個容易買錯的地方" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>外殼形狀。</strong> 伺服器端用 flat top，交換器端用 finned top（頂部有散熱鰭片）。兩種不能互換，插錯會卡住或散熱不足。</li>
+<li><strong>接頭研磨方式。</strong> 這一代用的是 MPO-12/APC，接頭外殼是綠色。機房裡常見的 40G、100G SR4 光纖是 UPC 接頭，兩者不相容。</li>
+<li><strong>光纖種類與距離。</strong> 多模光纖，OM4 最長 50 m，OM3 最長 30 m。跨機櫃或跨排時要先量實際走線長度，再決定 5、7 或 10 m。</li>
+</ol>
+<h3 id="look">實體長什麼樣子<a class="headerlink" href="#look" title="Permanent link">&para;</a></h3>
+<p>多數人沒有親手拿過這些元件。以下是自繪的示意圖，重點放在分辨方式。</p>
+<div class="kb"><div class="fig"><svg viewBox="0 0 900 215" role="img" aria-labelledby="f3t f3d">
+<title id="f3t">Finned top 與 flat top 收發器的側面示意</title>
+<desc id="f3d">左邊是 finned top：收發器本體上方有一排散熱鰭片，用在 SN5610 交換器端。右邊是 flat top：頂部平整，用在 SR680a V4 伺服器端。兩者前端都有光纖孔與拉環，後端是插入 cage 的金手指。</desc>
+<text class="t" x="50" y="40">Finned top</text>
+<text class="s" x="50" y="60">頂部有散熱鰭片 · 交換器端（SN5610）· CB2U</text>
+<rect class="tab" x="40" y="128" width="32" height="8" rx="3"/>
+<rect class="box" x="70" y="116" width="20" height="32" rx="2"/>
+<rect class="box" x="90" y="110" width="280" height="44" rx="3"/>
+<rect class="grp" x="370" y="124" width="26" height="14"/>
+<rect class="fin" x="182" y="92" width="8" height="18"/>
+<rect class="fin" x="200" y="92" width="8" height="18"/>
+<rect class="fin" x="218" y="92" width="8" height="18"/>
+<rect class="fin" x="236" y="92" width="8" height="18"/>
+<rect class="fin" x="254" y="92" width="8" height="18"/>
+<rect class="fin" x="272" y="92" width="8" height="18"/>
+<rect class="fin" x="290" y="92" width="8" height="18"/>
+<rect class="fin" x="308" y="92" width="8" height="18"/>
+<rect class="fin" x="326" y="92" width="8" height="18"/>
+<rect class="fin" x="344" y="92" width="8" height="18"/>
+<text class="s" x="182" y="84">散熱鰭片</text>
+<text class="s" x="40" y="182">拉環與光纖孔</text>
+<text class="s" x="300" y="182">金手指，插入 cage</text>
+<text class="t" x="500" y="40">Flat top</text>
+<text class="s" x="500" y="60">頂部平整 · 伺服器端（SR680a V4）· BQMJ</text>
+<rect class="tab" x="490" y="128" width="32" height="8" rx="3"/>
+<rect class="box" x="520" y="116" width="20" height="32" rx="2"/>
+<rect class="box" x="540" y="110" width="280" height="44" rx="3"/>
+<rect class="grp" x="820" y="124" width="26" height="14"/>
+<text class="s" x="490" y="182">拉環與光纖孔</text>
+<text class="s" x="750" y="182">金手指，插入 cage</text>
+</svg></div></div>
+
+<p>圖 3：finned top 與 flat top 的側面。SN5610 的 cage 靠收發器自己的鰭片散熱，所以交換器端用 finned top。伺服器端的 cage 自帶散熱片，所以用 flat top。</p>
+<div class="kb"><div class="fig"><svg viewBox="0 0 900 250" role="img" aria-labelledby="f4t f4d">
+<title id="f4t">MPO-12/APC 接頭正面與 twin-port 收發器正面示意</title>
+<desc id="f4d">左邊是 MPO-12/APC 光纖接頭的正面：綠色外殼，上方有定位鍵，中間一排 12 個光纖位置，兩側各 4 條使用，中間 4 條不使用，最外側是兩個定位孔。右邊是 twin-port 收發器的正面：並排兩個直立的 MPO 孔，每個孔走一條 400G。</desc>
+<text class="t" x="40" y="36">MPO-12/APC 光纖接頭正面</text>
+<rect class="box" x="190" y="58" width="60" height="14" rx="2"/>
+<text class="s" x="258" y="68">定位鍵</text>
+<rect class="box b-apc" x="40" y="70" width="360" height="110" rx="8"/>
+<rect class="grp" x="70" y="100" width="300" height="50" rx="4"/>
+<circle class="hole" cx="92" cy="125" r="8"/>
+<circle class="hole" cx="348" cy="125" r="8"/>
+<circle class="dot" cx="125.0" cy="125" r="5"/>
+<circle class="dot" cx="142.3" cy="125" r="5"/>
+<circle class="dot" cx="159.5" cy="125" r="5"/>
+<circle class="dot" cx="176.8" cy="125" r="5"/>
+<circle class="dot-off" cx="194.1" cy="125" r="5"/>
+<circle class="dot-off" cx="211.4" cy="125" r="5"/>
+<circle class="dot-off" cx="228.6" cy="125" r="5"/>
+<circle class="dot-off" cx="245.9" cy="125" r="5"/>
+<circle class="dot" cx="263.2" cy="125" r="5"/>
+<circle class="dot" cx="280.5" cy="125" r="5"/>
+<circle class="dot" cx="297.7" cy="125" r="5"/>
+<circle class="dot" cx="315.0" cy="125" r="5"/>
+<text class="s" x="151" y="170" text-anchor="middle">4 條傳送</text>
+<text class="s" x="220" y="170" text-anchor="middle">4 條不使用</text>
+<text class="s" x="289" y="170" text-anchor="middle">4 條接收</text>
+<text class="s" x="40" y="204">綠色外殼代表 APC 斜角研磨，兩側圓孔是定位孔</text>
+<text class="s" x="40" y="222">多模光纖線是水藍色，拉環是棕褐色</text>
+<text class="t" x="500" y="36">Twin-port 收發器正面</text>
+<rect class="box" x="540" y="70" width="240" height="110" rx="6"/>
+<rect class="grp b-apc" x="580" y="84" width="56" height="82" rx="4"/>
+<text class="t" x="608" y="130" text-anchor="middle">400G</text>
+<rect class="grp b-apc" x="684" y="84" width="56" height="82" rx="4"/>
+<text class="t" x="712" y="130" text-anchor="middle">400G</text>
+<text class="s" x="500" y="204">一顆收發器有兩個直立的 MPO 孔，各走一條 400G</text>
+<text class="s" x="500" y="222">接線前先確認哪一個是 Port 1、哪一個是 Port 2</text>
+</svg></div></div>
+
+<p>圖 4：左邊是光纖接頭的正面，右邊是 twin-port 收發器的正面。</p>
+<p><strong>插上 SN5610 之後。</strong> SN5610 正面有 64 個 OSFP cage。每個 cage 插一顆 finned top 收發器，就變成兩個 400G 光纖孔，所以一台 SN5610 最多有 128 個 400G 連接埠。每個孔各接一條 MPO-12/APC 光纖，接頭的定位鍵對準才插得進去。</p>
+<p><strong>安裝時的三個習慣。</strong></p>
+<ul>
+<li>防塵蓋留著。收發器或光纖沒接線時都要蓋回去。</li>
+<li>插入前清潔接頭端面。多數連線問題來自端面髒污。</li>
+<li>接在同一顆 twin-port 收發器上的兩條光纖，要用同一種規格。</li>
+</ul>
+<p><strong>想看實體照片。</strong> 原廠文件有清楚的照片與尺寸圖：</p>
+<ul>
+<li><a href="https://docs.nvidia.com/networking/display/800gmma4z00ns">NVIDIA MMA4Z00-NS 產品頁</a>：finned top 與 flat top 的實體照片。</li>
+<li><a href="https://networking-docs.nvidia.com/800gmma4z00ns/specifications">NVIDIA MMA4Z00-NS 規格頁</a>：MPO-12/APC 接頭照片與收發器三視圖。</li>
+<li><a href="https://lenovopress.lenovo.com/lp2286-lenovo-hybrid-ai-289-platform-guide">Lenovo Press LP2286</a>：Figure 9 是 dual-plane 的接線圖，Figure 12 是 SR680a V4 的機身照片。</li>
+</ul>
+<h2 id="scale">從 1 台到 16 台，要準備什麼<a class="headerlink" href="#scale" title="Permanent link">&para;</a></h2>
+<p>4 個節點是一個 SU（Scalable Unit），也就是 32 顆 GPU。選擇節點數，看兩台 SN5610 的做法需要多少料。</p>
+<div class="kb"><div class="sizer">
+<fieldset class="seg">
+<legend>AI 運算節點數</legend>
+<label><input type="radio" name="nodes" id="nodes-1" value="1"><span>1</span></label>
+<label><input type="radio" name="nodes" id="nodes-2" value="2"><span>2</span></label>
+<label><input type="radio" name="nodes" id="nodes-4" value="4" checked><span>4</span></label>
+<label><input type="radio" name="nodes" id="nodes-8" value="8"><span>8</span></label>
+<label><input type="radio" name="nodes" id="nodes-12" value="12"><span>12</span></label>
+<label><input type="radio" name="nodes" id="nodes-16" value="16"><span>16</span></label>
+</fieldset>
+<p class="sizer-head"><strong id="o-su">1 SU</strong><small><span id="o-gpu">32</span> 顆 GPU</small></p>
+<p class="cage"><span>每台 SN5610 已使用的 OSFP cage</span><b><span id="o-cage">16</span> / 64</b></p>
+<div class="bar"><i id="o-bar"></i></div>
+<div class="tbl">
+<table class="kb-table">
+<thead><tr><th>項目</th><th>Feature code</th><th class="num">數量</th></tr></thead>
+<tbody>
+<tr><td>E-W 400G 連線</td><td></td><td class="num" id="o-links">64</td></tr>
+<tr><td>伺服器端 twin-port 收發器（flat top）</td><td><span class="pn">BQMJ</span></td><td class="num" id="o-bqmj">32</td></tr>
+<tr><td>交換器端 twin-port 收發器（finned top）</td><td><span class="pn">CB2U</span></td><td class="num" id="o-cb2u">32</td></tr>
+<tr><td>MPO-12/APC 多模光纖</td><td><span class="pn">BQJP</span> <span class="pn">BQJQ</span> <span class="pn">BQJR</span></td><td class="num" id="o-fiber">64</td></tr>
+<tr><td>N-S 100G 連線（每節點 2 條）</td><td></td><td class="num" id="o-ns">8</td></tr>
+<tr><td>OOB 1GbE 埠（每節點 XCC 與 1GbE 各 1）</td><td></td><td class="num" id="o-oob">8</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" id="o-note">一個完整的 SU。兩台 SN5610 各用掉四分之一的 cage，之後加台只要補收發器與光纖。</p>
+</div></div>
+
+<h3 id="兩台還是四台-sn5610">兩台還是四台 SN5610<a class="headerlink" href="#兩台還是四台-sn5610" title="Permanent link">&para;</a></h3>
+<p>Lenovo Press 的標準設計從 1 SU 起就是四台 SN5610。台灣多數案子落在 1 到 2 SU，所以常用兩台的精簡做法。兩種都是 dual-plane，差別在容錯與擴充上限。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><span class="kb-tag std">標準</span>四台 SN5610</th>
+<th><span class="kb-tag tw">精簡</span>兩台 SN5610</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plane 組成</td>
+<td>每個 plane 兩台，單數與雙數的網卡分開接</td>
+<td>每個 plane 一台，8 個網卡都接同一台</td>
+</tr>
+<tr>
+<td>一台交換器故障</td>
+<td>保有 75% 頻寬</td>
+<td>保有 50% 頻寬</td>
+</tr>
+<tr>
+<td>擴充上限</td>
+<td>4 SU 內不需要 spine；加 leaf 與 spine 可到 8 SU，最大 32 SU</td>
+<td>4 SU（16 節點、128 顆 GPU），兩台的 64 個 cage 全部用完</td>
+</tr>
+<tr>
+<td>超過上限時</td>
+<td>加交換器，既有接線大致不動</td>
+<td>要改成標準設計並重新佈線</td>
+</tr>
+<tr>
+<td>適合</td>
+<td>確定會超過 4 SU，或不能接受頻寬減半</td>
+<td>1 到 2 SU 起步，重視初期成本</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mixed">情境：400G 與 800G 節點混用<a class="headerlink" href="#mixed" title="Permanent link">&para;</a></h2>
+<p>客戶手上常常不只一代 GPU。H200、B200 世代的節點（例如 SR680a V3）用的是 8 張單埠 400G 網卡，可能是 ConnectX-7 或 BlueField-3 B3140H，接頭是 QSFP112。B300 節點則是 8 個 800G 的 twin-port cage。兩種節點可以接在同一組 SN5610 上。</p>
+<div class="kb"><div class="fig"><svg viewBox="0 0 900 300" role="img" aria-labelledby="f5t f5d">
+<title id="f5t">400G 節點與 800G 節點共用兩台 SN5610</title>
+<desc id="f5d">左邊的 400G 節點有 8 張單埠網卡，單數網卡接 SN5610 一號機，雙數網卡接二號機。右邊的 800G 節點有 8 個 twin-port cage，每個 cage 的 Port 1 接一號機，Port 2 接二號機。</desc>
+<rect class="box" x="350" y="40" width="200" height="70" rx="6"/>
+<text class="t" x="450" y="71" text-anchor="middle">SN5610 #1</text>
+<text class="s" x="450" y="91" text-anchor="middle">交換器端 CB2U</text>
+<rect class="box" x="350" y="190" width="200" height="70" rx="6"/>
+<text class="t" x="450" y="221" text-anchor="middle">SN5610 #2</text>
+<text class="s" x="450" y="241" text-anchor="middle">交換器端 CB2U</text>
+<rect class="grp" x="20" y="85" width="200" height="130" rx="6"/>
+<text class="t" x="36" y="112">400G 節點</text>
+<text class="s" x="36" y="132">H200 或 B200</text>
+<text class="s" x="36" y="158">8× 單埠 400G 網卡</text>
+<text class="s" x="36" y="176">QSFP112 · BQJZ</text>
+<text class="s" x="36" y="200">每顆 GPU 400G</text>
+<rect class="grp" x="680" y="85" width="200" height="130" rx="6"/>
+<text class="t" x="696" y="112">800G 節點</text>
+<text class="s" x="696" y="132">B300</text>
+<text class="s" x="696" y="158">8× twin-port cage</text>
+<text class="s" x="696" y="176">OSFP · BQMJ</text>
+<text class="s" x="696" y="200">每顆 GPU 800G</text>
+<path class="l l-ink" d="M220 125C290 125 290 75 350 75"/>
+<path class="l l-ink" d="M220 175C290 175 290 225 350 225"/>
+<text class="s" x="232" y="146">單數網卡 → #1</text>
+<text class="s" x="232" y="164">雙數網卡 → #2</text>
+<path class="l l-p1" d="M680 125C610 125 610 75 550 75"/>
+<path class="l l-p2" d="M680 175C610 175 610 225 550 225"/>
+<text class="s" x="566" y="146">Port 1 → #1</text>
+<text class="s" x="566" y="164">Port 2 → #2</text>
+</svg></div></div>
+
+<p>圖 5：兩代節點共用兩台 SN5610。交換器端的收發器與光纖完全相同，差別在伺服器端。</p>
+<h3 id="哪些可以共用">哪些可以共用<a class="headerlink" href="#哪些可以共用" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>交換器。</strong> 同一台 SN5610 可以同時接兩種節點。</li>
+<li><strong>交換器端收發器。</strong> 同一顆 <code>CB2U</code>。它的兩個 400G 孔各自獨立，一個孔可以接 800G 節點，另一個孔可以接 400G 節點。</li>
+<li><strong>光纖。</strong> 都是 MPO-12/APC 多模光纖（<code>BQJP</code> <code>BQJQ</code> <code>BQJR</code>）。</li>
+</ul>
+<h3 id="哪些不一樣">哪些不一樣<a class="headerlink" href="#哪些不一樣" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>400G 節點（H200、B200）</th>
+<th>800G 節點（B300）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU 網路介面</td>
+<td>8 張單埠 400G 網卡，QSFP112</td>
+<td>8 個 twin-port cage，OSFP</td>
+</tr>
+<tr>
+<td>伺服器端收發器</td>
+<td><code>BQJZ</code>，單埠，每節點 8 顆</td>
+<td><code>BQMJ</code>，twin-port flat top，每節點 8 顆</td>
+</tr>
+<tr>
+<td>每節點 E-W 光纖</td>
+<td>8 條</td>
+<td>16 條</td>
+</tr>
+<tr>
+<td>每節點交換器端收發器</td>
+<td>4 顆</td>
+<td>8 顆</td>
+</tr>
+<tr>
+<td>每台 SN5610 佔用的 cage</td>
+<td>2 個</td>
+<td>4 個</td>
+</tr>
+<tr>
+<td>接法</td>
+<td>單數網卡接 #1，雙數網卡接 #2</td>
+<td>每個 cage 的 Port 1 接 #1，Port 2 接 #2</td>
+</tr>
+<tr>
+<td>每顆 GPU 的頻寬</td>
+<td>400G</td>
+<td>800G</td>
+</tr>
+</tbody>
+</table>
+<h3 id="規劃時要注意">規劃時要注意<a class="headerlink" href="#規劃時要注意" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>重新算 cage。</strong> 400G 節點在每台 SN5610 用 2 個 cage，800G 節點用 4 個。例如一台 B200 加一台 B300，每台 SN5610 用掉 6 個 cage。</li>
+<li><strong>伺服器端收發器不能互換。</strong> <code>BQJZ</code> 是 QSFP112 單埠，<code>BQMJ</code> 是 OSFP twin-port，外型與孔數都不同，訂料時要按節點分開算。</li>
+<li><strong>先決定兩代 GPU 怎麼用。</strong> 各自成為一個資源池最單純，兩代節點只是共用交換器。如果要讓同一個訓練工作跨兩代節點，網路的劃分要另外設計。</li>
+<li><strong>交換器之間的互連。</strong> Lenovo Press 的 400G 標準設計在兩台 leaf 之間有互連，兩台 SN5610 的 800G dual-plane 則沒有。混用時要不要互連、怎麼跟 dual-plane 並存，需要逐案設計。</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">這一段的查證範圍</p>
+<p>可共用的元件、各節點的料件數量與接法，已對照 Lenovo Press LP2286 與 NVIDIA 收發器文件。第 3、4 點牽涉 plane 與互連的細部設計，請逐案與原廠確認。</p>
+</div>
+<h2 id="ns">N-S：一定要用 DPU 嗎<a class="headerlink" href="#ns" title="Permanent link">&para;</a></h2>
+<p>標準設計在每個節點的 slot 2 放一張 BlueField-3 B3240 DPU，提供 2× 400G，同時負責儲存、對外連線與 in-band 管理。DPU 的價值在多租戶隔離、儲存加速與安全功能。</p>
+<p>如果平台只給單一團隊使用，沒有多租戶需求，可以改用一般網卡。這是台灣目前最常見的做法。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><span class="kb-tag std">標準</span>B3240 DPU</th>
+<th><span class="kb-tag tw">精簡</span>100G 網卡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每節點介面</td>
+<td>2× 400G QSFP112</td>
+<td>2× 100G QSFP56（ConnectX-6 Dx）</td>
+</tr>
+<tr>
+<td>接到哪裡</td>
+<td>SN5610 匯聚網路</td>
+<td>獨立的 100GbE 交換器</td>
+</tr>
+<tr>
+<td>儲存與 service node</td>
+<td>同一張匯聚網路</td>
+<td>接在同一台 100GbE 交換器</td>
+</tr>
+<tr>
+<td>收發器與線</td>
+<td>伺服器端 <code>BQJZ</code>，MPO-12/APC 多模光纖</td>
+<td>100G SR4 QSFP28，MPO-12/UPC 多模光纖</td>
+</tr>
+<tr>
+<td>取捨</td>
+<td>功能完整，成本與設定複雜度高</td>
+<td>成本低、維運單純，沒有 DPU 的隔離與加速功能</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>8 顆 GPU 的節點讀資料集、寫 checkpoint 的量很大，25G 會成為瓶頸，N-S 建議至少 100G。</li>
+<li>100G SR4 用的是 UPC 接頭，E-W 用的是 APC 接頭。兩種光纖外觀相近，進機房前要分開標示。</li>
+</ul>
+<h2 id="oob">OOB 管理網路<a class="headerlink" href="#oob" title="Permanent link">&para;</a></h2>
+<p>每個節點至少有兩條 1GbE：XCC 管理埠與主機板的 1GbE 埠。配了 DPU 的話再加 DPU 的管理埠，共三條。1 SU 約需 8 到 12 個 1GbE 埠，可以用一台 SN2201（48 埠 1GbE），或沿用機房既有的管理交換器。SN5610、N-S 交換器與儲存的管理埠也接在這張網路上。</p>
+<h2 id="case">規劃實例<a class="headerlink" href="#case" title="Permanent link">&para;</a></h2>
+<p>以 1 SU 為例，把這一章的選擇放在一起看。這是彙整多個規劃案的典型做法，完整的架構見<a href="../reference-architectures/#medium">匿名參考架構</a>。</p>
+<p><strong>情境。</strong> 4 個節點，內部單一團隊使用，沒有多租戶需求。</p>
+<p><strong>選擇。</strong> E-W 用兩台 SN5610 的 dual-plane。N-S 不配 DPU，改用 100G 網卡接獨立的 100GbE 交換器，ONTAP 儲存與 service node 接在同一台。OOB 沿用既有的 1GbE 管理交換器。</p>
+<p><strong>理由。</strong> 兩台 SN5610 在 1 SU 只用掉四分之一的 cage，加到 2 SU 不需要再買交換器。沒有多租戶就用不到 DPU 的隔離功能。</p>
+<p><strong>下單前確認。</strong> 收發器外殼（flat top 與 finned top 各幾顆）、光纖接頭（APC 與 UPC 各幾條）、機櫃之間的實際走線長度。</p>
+<h2 id="faq">常見問題<a class="headerlink" href="#faq" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>只買一台或兩台，需要買 E-W 交換器嗎？</summary>
+<p>單一節點內的 8 顆 GPU 透過 NVLink 互連，不需要交換器。兩台以上如果只跑推論，每台各自服務，也可以先不建 E-W。要做跨節點的訓練或微調時才需要。建議一開始就把 8 個 cage 的收發器與機櫃走線空間規劃進去。</p>
+</details>
+<details class="question">
+<summary>兩個 plane 之間需要互連嗎？</summary>
+<p>兩台 SN5610 的做法不需要。兩個 plane 是獨立的網路，分流由 ConnectX-8 與 NCCL 處理。</p>
+</details>
+<details class="question">
+<summary>機房現有的 MPO 光纖可以直接用嗎？</summary>
+<p>多數不行。E-W 需要 MPO-12/APC 接頭的多模光纖。既有 40G、100G 用的多半是 UPC 接頭，接上去光功率不足或連不起來。N-S 如果用 100G SR4，則是用 UPC 接頭，既有光纖有機會沿用。</p>
+</details>
+<details class="question">
+<summary>可以用銅纜取代光纖嗎？</summary>
+<p>小規模、設備在同一櫃或相鄰機櫃時，可以評估用銅纜取代部分光纖來降低成本。能不能用取決於距離與支援清單，需要逐案確認。</p>
+</details>
+<details class="question">
+<summary>之後要超過 4 SU 怎麼辦？</summary>
+<p>兩台 SN5610 的上限是 4 SU。超過時要改成四台以上的 leaf 與 spine 架構，既有光纖需要重新佈線。如果一年內就有機會超過 4 SU，一開始就應該選標準設計。</p>
+</details>
+<details class="question">
+<summary>節點數是奇數有影響嗎？</summary>
+<p>E-W 沒有影響。標準設計的 N-S 是一顆交換器端收發器服務兩個節點，節點數是奇數時要多買一顆。</p>
+</details>
+<h2 id="refs">延伸閱讀<a class="headerlink" href="#refs" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://lenovopress.lenovo.com/lp2286-lenovo-hybrid-ai-289-platform-guide">Lenovo Hybrid AI 289 Platform Guide（LP2286）</a>：拓撲、各規模的交換器數量、收發器與線材料號。</li>
+<li><a href="https://docs.nvidia.com/networking/display/800gmma4z00ns">NVIDIA MMA4Z00-NS twin-port 收發器文件</a>：flat top 與 finned top 的差異、MPO-12/APC 接頭、光纖距離。</li>
+</ul>
+<hr />
+<p>草稿 v0.3，2026-11-27。依 Lenovo Press LP2286（2026-09-09 版）與台灣地區的規劃經驗整理。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../compute/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 3. 算力：289 節點">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                3. 算力：289 節點
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../storage/" class="md-footer__link md-footer__link--next" aria-label="下一頁: 5. 儲存">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                5. 儲存
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      個人經驗整理，非 Lenovo 官方文件。規格與料號以 Lenovo Press 為準。
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/sizer.js"></script>
+      
+        <script src="../../assets/javascripts/embed.js"></script>
+      
+    
+  </body>
+</html>

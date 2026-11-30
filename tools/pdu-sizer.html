@@ -1,0 +1,726 @@
+<!doctype html><html><head><base target="_blank"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lenovo PDU Sizer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: single-column utility tool, compact data-dense panels */
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-alt: #eef0f4;
+    --fg: #1a1d23;
+    --fg-muted: #5c6370;
+    --accent: #e22028;
+    --accent-hover: #c41a21;
+    --accent-surface: #fef2f2;
+    --border: #dfe1e6;
+    --success: #1a7f37;
+    --success-bg: #dafbe1;
+    --warn: #9a6700;
+    --warn-bg: #fff8c5;
+    --danger: #cf222e;
+    --danger-bg: #ffebe9;
+    --radius: 10px;
+    --font-body: 'IBM Plex Sans', -apple-system, 'Microsoft JhengHei', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SF Mono', monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #13161b; --surface: #1c1f26; --surface-alt: #252930;
+      --fg: #e4e6ea; --fg-muted: #8b919c;
+      --accent: #f04148; --accent-hover: #e8353c; --accent-surface: #2a1618;
+      --border: #33373f;
+      --success: #3fb950; --success-bg: #162d1f;
+      --warn: #d29922; --warn-bg: #2a2213;
+      --danger: #f85149; --danger-bg: #2d1214;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #13161b; --surface: #1c1f26; --surface-alt: #252930;
+    --fg: #e4e6ea; --fg-muted: #8b919c;
+    --accent: #f04148; --accent-hover: #e8353c; --accent-surface: #2a1618;
+    --border: #33373f;
+    --success: #3fb950; --success-bg: #162d1f;
+    --warn: #d29922; --warn-bg: #2a2213;
+    --danger: #f85149; --danger-bg: #2d1214;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--font-body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+    max-width: 860px; margin: 0 auto; line-height: 1.55;
+  }
+  h1 {
+    font-size: 1.45rem; font-weight: 700; margin: 1.5rem 0 0.25rem;
+    letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem;
+  }
+  h1 .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+  .subtitle { color: var(--fg-muted); font-size: 0.84rem; margin-bottom: 1.25rem; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .panel-title {
+    font-size: 0.74rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--fg-muted); margin-bottom: 1rem;
+  }
+
+  .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 440px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+  .field label { font-size: 0.78rem; font-weight: 500; color: var(--fg-muted); }
+  .field select, .field input {
+    font-family: var(--font-body); font-size: 0.88rem;
+    padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--surface-alt); color: var(--fg); outline: none;
+    transition: border-color 0.15s; width: 100%;
+  }
+  .field select:focus, .field input:focus { border-color: var(--accent); }
+  .field select { cursor: pointer; }
+  .field .hint { font-size: 0.7rem; color: var(--fg-muted); }
+
+  .server-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; margin-bottom: 1rem; }
+  @media (max-width: 640px) { .server-cards { grid-template-columns: 1fr 1fr; } }
+  .server-card {
+    border: 2px solid var(--border); border-radius: 8px; padding: 0.8rem 0.6rem;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s; text-align: center;
+  }
+  .server-card:hover { border-color: var(--fg-muted); }
+  .server-card.active { border-color: var(--accent); background: var(--accent-surface); }
+  .server-card .model-name { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.1rem; }
+  .server-card .model-sub { font-size: 0.68rem; color: var(--fg-muted); }
+  .server-card .model-power { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; margin-top: 0.35rem; color: var(--accent); }
+
+  .custom-rows { display: none; margin-top: 0.75rem; }
+  .custom-rows.show { display: block; }
+
+  .results { display: none; }
+  .results.show { display: block; }
+
+  .summary-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 0.6rem; margin-bottom: 0.5rem; }
+  .summary-stat { background: var(--surface-alt); border-radius: 8px; padding: 0.75rem 0.5rem; text-align: center; }
+  .summary-stat .stat-value { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .summary-stat .stat-label { font-size: 0.68rem; color: var(--fg-muted); margin-top: 0.1rem; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+  th {
+    text-align: left; font-weight: 600; font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--fg-muted);
+    padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td .pn { font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-muted); }
+  tr.rec-row td { background: var(--accent-surface); }
+
+  .badge {
+    display: inline-block; font-size: 0.7rem; font-weight: 600;
+    padding: 0.13rem 0.45rem; border-radius: 4px; white-space: nowrap;
+  }
+  .badge-ok { background: var(--success-bg); color: var(--success); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+  .badge-danger { background: var(--danger-bg); color: var(--danger); }
+  .badge-accent { background: var(--accent-surface); color: var(--accent); }
+
+  .note-box { font-size: 0.8rem; padding: 0.8rem 1rem; border-radius: 8px; margin-top: 0.75rem; line-height: 1.55; }
+  .note-box.warn { background: var(--warn-bg); color: var(--warn); }
+  .note-box.danger { background: var(--danger-bg); color: var(--danger); }
+  .note-box.info { background: var(--surface-alt); color: var(--fg-muted); }
+  .note-box strong { font-weight: 600; }
+
+  .rec-card {
+    border: 2px solid var(--accent); border-radius: 8px; padding: 1rem;
+    background: var(--accent-surface); margin-bottom: 1rem;
+  }
+  .rec-card .rec-head { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+  .rec-card .rec-main { font-size: 1.05rem; font-weight: 700; }
+  .rec-card .rec-detail { font-size: 0.82rem; color: var(--fg-muted); margin-top: 0.3rem; }
+
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li {
+    padding: 0.55rem 0 0.55rem 1.6rem; position: relative;
+    border-bottom: 1px solid var(--border); font-size: 0.85rem;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "▸"; position: absolute; left: 0.3rem; color: var(--accent); font-weight: 700;
+  }
+  .checklist .cl-label { font-weight: 600; }
+  .checklist .cl-val { font-family: var(--font-mono); font-size: 0.82rem; }
+
+  .footer {
+    text-align: center; font-size: 0.68rem; color: var(--fg-muted);
+    padding: 1rem 0 1.5rem; border-top: 1px solid var(--border); margin-top: 1.5rem; line-height: 1.6;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border: none; border-radius: 6px; padding: 0.6rem 1.3rem;
+    font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .btn-calc { background: var(--accent); color: #fff; margin-top: 0.75rem; }
+  .btn-calc:hover { background: var(--accent-hover); }
+  .btn-copy { background: var(--surface-alt); color: var(--fg); border: 1px solid var(--border); font-size: 0.8rem; padding: 0.45rem 0.9rem; margin-top: 0.75rem; }
+  .btn-copy:hover { border-color: var(--fg-muted); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .section-note { font-size: 0.74rem; color: var(--fg-muted); margin-top: 0.5rem; }
+</style>
+
+<h1><span class="logo-dot"></span>Lenovo PDU Sizer</h1>
+<p class="subtitle">42U 機櫃電力、PDU、散熱與機構規劃工具 — SR650a V4 / SR675 V3 / SR680a V4，含台灣可售 0U 與 1U PDU 全系列</p>
+
+<!-- ① Server -->
+<div class="panel">
+  <div class="panel-title">① 伺服器機型與 PSU</div>
+  <div class="server-cards" id="serverCards">
+    <div class="server-card" data-model="sr650a">
+      <div class="model-name">SR650a V4</div>
+      <div class="model-sub">2U · 7DGDCTO2WW</div>
+      <div class="model-power">2,738 W</div>
+    </div>
+    <div class="server-card" data-model="sr675">
+      <div class="model-name">SR675 V3</div>
+      <div class="model-sub">3U · 7D9RCTO1WW</div>
+      <div class="model-power">6,891 W</div>
+    </div>
+    <div class="server-card active" data-model="sr680a">
+      <div class="model-name">SR680a V4</div>
+      <div class="model-sub">8U · 7DMKCTO1WW</div>
+      <div class="model-power">15,725 W</div>
+    </div>
+    <div class="server-card" data-model="custom">
+      <div class="model-name">自訂機型</div>
+      <div class="model-sub">手動輸入規格</div>
+      <div class="model-power">—</div>
+    </div>
+  </div>
+  <div class="form-grid">
+    <div class="field">
+      <label>PSU 選擇</label>
+      <select id="psuSel"></select>
+      <span class="hint" id="psuHint"></span>
+    </div>
+    <div class="field" id="netField">
+      <label>網路卡安裝位置</label>
+      <select id="netSel"></select>
+      <span class="hint">影響佈線面與 extension kit</span>
+    </div>
+  </div>
+  <div class="custom-rows" id="customRows">
+    <div class="form-grid">
+      <div class="field"><label>Worst Case 功率 (W)</label><input type="number" id="cWatt" value="3000" min="100" step="1"></div>
+      <div class="field"><label>Worst Case 電流 (A @220V)</label><input type="number" id="cAmp" value="13.6" min="0.5" step="0.1"></div>
+      <div class="field"><label>PSU 數量</label><input type="number" id="cPsu" value="2" min="1" max="8" step="1"></div>
+      <div class="field"><label>機身高度 (U)</label><input type="number" id="cU" value="2" min="1" max="10" step="1"></div>
+      <div class="field"><label>最大重量 (kg)</label><input type="number" id="cKg" value="35" min="5" step="0.1"></div>
+      <div class="field"><label>機身深度 (mm)</label><input type="number" id="cDepth" value="900" min="400" step="1"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ② Environment -->
+<div class="panel">
+  <div class="panel-title">② 數量、供電與機房環境</div>
+  <div class="form-grid">
+    <div class="field">
+      <label>伺服器數量</label>
+      <select id="qty"></select>
+      <span class="hint" id="qtyHint"></span>
+    </div>
+    <div class="field">
+      <label>機房供電型態</label>
+      <select id="phaseEnv">
+        <option value="wye" selected>三相四線 WYE 220/380V</option>
+        <option value="1p">單相 220V</option>
+        <option value="delta">三相三線 Delta 220V</option>
+      </select>
+      <span class="hint">台灣資料中心多為 WYE 220/380V</span>
+    </div>
+    <div class="field">
+      <label>供電電壓 (相電壓)</label>
+      <select id="voltage">
+        <option value="220" selected>220V</option>
+        <option value="230">230V</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>冗餘與失效承載</label>
+      <select id="redundancy">
+        <option value="ab100">A+B 雙路，單側可承載 100%</option>
+        <option value="ab60" selected>A+B 雙路，單側僅承載 60% (N+1 PSU)</option>
+        <option value="single">單路供電 (無冗餘)</option>
+      </select>
+      <span class="hint">N+N PSU 選 100%；N+1 PSU 機型選 60%</span>
+    </div>
+    <div class="field">
+      <label>PDU 降額比例</label>
+      <select id="derating">
+        <option value="0.8" selected>80% (建議)</option>
+        <option value="0.9">90%</option>
+        <option value="1.0">100%</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>冷風溫升 ΔT</label>
+      <select id="deltaT">
+        <option value="10">10°C</option>
+        <option value="12">12°C</option>
+        <option value="15" selected>15°C (GPU 伺服器常見)</option>
+        <option value="20">20°C</option>
+      </select>
+      <span class="hint">進風到出風的溫差，用於估算風量</span>
+    </div>
+    <div class="field">
+      <label>機櫃深度</label>
+      <select id="rackDepth">
+        <option value="1200" selected>1200 mm (建議)</option>
+        <option value="1000">1000 mm</option>
+        <option value="1060">1060 mm</option>
+      </select>
+    </div>
+  </div>
+  <button class="btn btn-calc" id="btnCalc">▸ 計算規劃建議</button>
+</div>
+
+<!-- Results -->
+<div class="results" id="results">
+  <div class="panel">
+    <div class="panel-title">③ 機櫃總負載摘要</div>
+    <div class="summary-row" id="summaryRow"></div>
+    <div class="summary-row" id="summaryRow2"></div>
+    <div id="loadNotes"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">④ PDU 建議</div>
+    <div id="recCard"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>可用 PDU 方案</th><th>每側數量</th><th>總數</th><th>佔用 U</th><th>每 PDU 負載率</th><th>C19 口</th><th>狀態</th></tr>
+        </thead>
+        <tbody id="altBody"></tbody>
+      </table>
+    </div>
+    <div class="section-note">負載率以「單側失效承載」情境計算（A+B 100% 模式下即單側承載全部負載）。C19 口欄為「需求/每條提供」。</div>
+    <div id="pduNotes"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">⑤ 台數對照 (1 ~ 所選數量)</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>台數</th><th>總功率</th><th>推薦 PDU</th><th>PDU 總數</th><th>散熱 (RT)</th><th>狀態</th></tr></thead>
+        <tbody id="qtyBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">⑥ 機電 / 機房溝通清單</div>
+    <ul class="checklist" id="facilityList"></ul>
+    <button class="btn btn-copy" id="btnCopy">⧉ 複製機電需求摘要</button>
+    <span class="section-note" id="copyStatus" style="margin-left:0.5rem"></span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">⑦ Lenovo PDU 型號目錄 (台灣可售)</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>類型</th><th>型號 / P/N (v2)</th><th>輸入</th><th>插座</th><th>額定容量 @220V</th></tr></thead>
+        <tbody id="catalogBody"></tbody>
+      </table>
+    </div>
+    <div class="note-box info">
+      <strong>附註：</strong>0U v1 與 v2 功能相同（v1: 4PU7A93169–93175 / 1U v1 多數已停售）。0U Basic C13 出口額定 10A、C19 出口 16A。0U PDU 長度 1,490mm，標準 42U 機櫃側邊 0U 空間一般每側可裝 2 條。1U PDU 佔用機櫃 1U 空間，每 2 個出口共用一個 16A 分路斷路器。
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  伺服器功耗以 Lenovo LESC Power Estimator Worst Case Max 為基準 · PDU 規格來源：Lenovo Press LP1884 / LP1556<br>
+  本工具為初步規劃估算，正式部署請以 LESC 報告與 Lenovo DCSC 組態為準
+</div>
+
+<script>
+'use strict';
+
+/* ---------- Data ---------- */
+const SERVERS = {
+  sr650a: {
+    name: 'SR650a V4', mtm: '7DGDCTO2WW', u: 2, depth: 924, weight: 38.8,
+    watt: 2738.4, amp: 12.5, psuCount: 2, maxQty: 12,
+    net: { options: ['rear'], label: { rear: '後方 (OCP 3.0 slot 於機身後方)' } },
+    psuOptions: [
+      { w: 1300, conn: 'C13', label: '2× 1300W (C14 入電 → C13 出口)' },
+      { w: 2000, conn: 'C13', label: '2× 2000W (C14 入電 → C13 出口)' },
+      { w: 2700, conn: 'C19', label: '2× 2700W (C20 入電 → C19 出口)' },
+      { w: 3200, conn: 'C19', label: '2× 3200W (C20 入電 → C19 出口)' }
+    ], defaultPsu: 2700
+  },
+  sr675: {
+    name: 'SR675 V3', mtm: '7D9RCTO1WW', u: 3, depth: 892, weight: 39.5,
+    watt: 6890.8, amp: 31.6, psuCount: 4, maxQty: 8,
+    net: { options: ['front', 'rear'], label: { front: '前方 (GPU 機型常見前置 NIC)', rear: '後方 (OCP 3.0 slot)' } },
+    psuOptions: [
+      { w: 1800, conn: 'C13', label: '4× 1800W (C14 入電 → C13 出口)' },
+      { w: 2400, conn: 'C19', label: '4× 2400W (C20 入電 → C19 出口)' },
+      { w: 2600, conn: 'C19', label: '4× 2600W (C20 入電 → C19 出口)' }
+    ], defaultPsu: 2600
+  },
+  sr680a: {
+    name: 'SR680a V4', mtm: '7DMKCTO1WW', u: 8, depth: 924, weight: 124.7,
+    watt: 15725.1, amp: 71.7, psuCount: 8, maxQty: 4,
+    net: { options: ['front'], label: { front: '前方 (所有 I/O 皆為前方存取，後方無接口)' } },
+    psuOptions: [
+      { w: 3200, conn: 'C19', label: '8× 3200W AC Titanium，N+1 (C20 入電 → C19 出口)' }
+    ], defaultPsu: 3200,
+    psuNote: '3200W AC 組態為 PSU 層級 N+1，非 A/B 饋電 N+N。全載下單側饋電失效時剩餘 4 顆 PSU (12.8kW) 低於 Worst Case 15.7kW，GPU 將降頻。若需完整 A/B 冗餘請評估 3800W HVDC/HVAC 組態，或冗餘模式選「單側僅承載 60%」。'
+  },
+  custom: {
+    name: '自訂機型', mtm: '-', u: 2, depth: 900, weight: 35,
+    watt: 3000, amp: 13.6, psuCount: 2, maxQty: 20,
+    net: { options: ['rear', 'front'], label: { rear: '後方', front: '前方' } },
+    psuOptions: [
+      { w: 0, conn: 'C13', label: 'PSU ≤ 2000W (C14 入電 → C13 出口)' },
+      { w: 1, conn: 'C19', label: 'PSU 2000–3200W (C20 入電 → C19 出口)' }
+    ], defaultPsu: 1
+  }
+};
+
+/* Taiwan-available (HTK) current PDU catalogue */
+const PDUS = [
+  { id: 'b1p32',  cat: '0U Basic', name: '0U Basic 32A 單相', pn: '4PU7A93176', wiring: '1p', rated: 32, u: 0, kg: 10.8,
+    c13: 36, c19: 6, groups: '2× 20A 分組', inConn: 'IEC 60309 332P6 (2P+E) 32A', circuit: '單相 220V 32A 迴路' },
+  { id: 'b3p32',  cat: '0U Basic', name: '0U Basic 32A 三相 WYE', pn: '4PU7A93177', wiring: 'wye', rated: 32, u: 0, kg: 12.5,
+    c13: 24, c19: 24, groups: '6× 20A 分組', inConn: 'IEC 60309 532P6 (3P+N+E) 32A', circuit: '三相四線 380V 32A 迴路' },
+  { id: 'sm1p32', cat: '0U S&M', name: '0U Switched&Monitored 32A 單相', pn: '4PU7A93178', wiring: '1p', rated: 32, u: 0, kg: 11.5,
+    c13: 20, c19: 4, groups: '2× 20A 分組', inConn: 'IEC 60309 332P6 (2P+E) 32A', circuit: '單相 220V 32A 迴路' },
+  { id: 'sm3p32', cat: '0U S&M', name: '0U Switched&Monitored 32A 三相 WYE', pn: '4PU7A93180', wiring: 'wye', rated: 32, u: 0, kg: 13,
+    c13: 18, c19: 18, groups: '6× 20A 分組', inConn: 'IEC 60309 532P6 (3P+N+E) 32A', circuit: '三相四線 380V 32A 迴路' },
+  { id: 'sm3p48d', cat: '0U S&M', name: '0U Switched&Monitored 48A 三相 Delta (60A derated)', pn: '4PU7A93181', wiring: 'delta', rated: 48, u: 0, kg: 13,
+    c13: 21, c19: 21, groups: '分組斷路器', inConn: 'IEC 60309 3P+E 60A', circuit: '三相三線 Delta 60A 迴路' },
+  { id: 'sm3p63', cat: '0U S&M', name: '0U Switched&Monitored 63A 三相 WYE', pn: '4PU7A93182', wiring: 'wye', rated: 63, u: 0, kg: 14,
+    c13: 18, c19: 18, groups: '分組斷路器', inConn: 'IEC 60309 (3P+N+E) 63A', circuit: '三相四線 380V 63A 迴路' },
+  { id: 'u32w',   cat: '1U S&M', name: '1U Switched&Monitored 32A 三相 WYE V2', pn: '4PU7A90811', wiring: 'wye', rated: 32, u: 1, kg: 10.5,
+    c13: 12, c19: 12, groups: '6 分路 × 16A (每分路 2 口)', inConn: 'IEC 60309 3P+N+E 32A 400V', circuit: '三相四線 380V 32A 迴路' },
+  { id: 'u48w',   cat: '1U S&M', name: '1U Switched&Monitored 48A 三相 WYE V2 (CE)', pn: '4PU7A90809', wiring: 'wye', rated: 48, u: 1, kg: 11,
+    c13: 18, c19: 18, groups: '9 分路 × 16A (每分路 2 口)', inConn: 'IEC 60309 3P+N+E 63A 400V', circuit: '三相四線 380V 63A 迴路' },
+  { id: 'u60d',   cat: '1U S&M', name: '1U Switched&Monitored 60A 三相 Delta V2', pn: '4PU7A90812', wiring: 'delta', rated: 60, u: 1, kg: 10.5,
+    c13: 12, c19: 12, groups: '6 分路 × 16A', inConn: 'IEC 60309 3P+E 60A', circuit: '三相三線 Delta 60A 迴路' },
+  { id: 'u80d',   cat: '1U S&M', name: '1U Switched&Monitored 80A 三相 Delta V2', pn: '4PU7A90810', wiring: 'delta', rated: 80, u: 1, kg: 11.5,
+    c13: 18, c19: 18, groups: '9 分路 × 16A', inConn: 'IEC 60309 3P+E 100A', circuit: '三相三線 Delta 100A 迴路' }
+];
+
+const RACK_WEIGHT = 180; // 42U 1200mm empty rack, approx kg
+const RACK_U = 42;
+
+let selectedModel = 'sr680a';
+let lastFacilityText = '';
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 1) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function pduCapacityKw(pdu, V, derate) {
+  if (pdu.wiring === '1p') return V * pdu.rated * derate / 1000;
+  if (pdu.wiring === 'wye') return 3 * V * pdu.rated * derate / 1000;
+  return Math.sqrt(3) * V * pdu.rated * derate / 1000; // delta, V = line-to-line 220
+}
+function pduFullKw(pdu, V) { return pduCapacityKw(pdu, V, 1.0); }
+
+function getServer() {
+  const s = { ...SERVERS[selectedModel] };
+  if (selectedModel === 'custom') {
+    s.watt = parseFloat($('cWatt').value) || 3000;
+    s.amp = parseFloat($('cAmp').value) || (s.watt / 220);
+    s.psuCount = parseInt($('cPsu').value) || 2;
+    s.u = parseInt($('cU').value) || 2;
+    s.weight = parseFloat($('cKg').value) || 35;
+    s.depth = parseInt($('cDepth').value) || 900;
+  }
+  const psuVal = $('psuSel').value;
+  const opt = SERVERS[selectedModel].psuOptions.find(o => String(o.w) === psuVal) || SERVERS[selectedModel].psuOptions[0];
+  s.psuConn = opt.conn;
+  s.psuLabel = opt.label;
+  s.netLoc = $('netSel').value || s.net.options[0];
+  return s;
+}
+
+/* ---------- UI wiring ---------- */
+function renderModelControls() {
+  const s = SERVERS[selectedModel];
+  const psuSel = $('psuSel');
+  psuSel.innerHTML = s.psuOptions.map(o =>
+    `<option value="${o.w}" ${o.w === s.defaultPsu ? 'selected' : ''}>${o.label}</option>`).join('');
+  $('psuHint').textContent = s.psuNote ? '⚠ ' + s.psuNote.slice(0, 38) + '…' : '2000W 以上 PSU 為 C20 入電，PDU 需 C19 出口';
+
+  const netSel = $('netSel');
+  netSel.innerHTML = s.net.options.map((o, i) =>
+    `<option value="${o}" ${i === 0 ? 'selected' : ''}>${s.net.label[o]}</option>`).join('');
+  netSel.disabled = s.net.options.length === 1;
+
+  const qtySel = $('qty');
+  const prev = parseInt(qtySel.value) || 2;
+  let opts = '';
+  for (let i = 1; i <= s.maxQty; i++) opts += `<option value="${i}" ${i === Math.min(prev, s.maxQty) ? 'selected' : ''}>${i} 台</option>`;
+  qtySel.innerHTML = opts;
+  $('qtyHint').textContent = selectedModel === 'sr680a' ? '42U 標準機櫃最多 4 台 (電力/承重/散熱限制)' : `此機型單櫃上限設定為 ${s.maxQty} 台`;
+
+  $('customRows').classList.toggle('show', selectedModel === 'custom');
+}
+
+document.querySelectorAll('.server-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.server-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    selectedModel = card.dataset.model;
+    renderModelControls();
+  });
+});
+
+/* ---------- Core calculation ---------- */
+function planFor(server, qty, env) {
+  const totalW = server.watt * qty;
+  const totalAmp = server.amp * qty;
+  const sideShare = env.redundancy === 'ab60' ? 0.6 : 1.0;
+  const sides = env.redundancy === 'single' ? 1 : 2;
+  const sideKw = totalW * sideShare / 1000;
+
+  const psuPerSide = Math.max(1, Math.ceil(server.psuCount / 2));
+  const c19NeedPerSide = server.psuConn === 'C19' ? psuPerSide * qty : 0;
+  const c13NeedPerSide = server.psuConn === 'C13' ? psuPerSide * qty : 0;
+
+  const allowed = PDUS.filter(p => {
+    if (env.phase === '1p') return p.wiring === '1p';
+    if (env.phase === 'wye') return p.wiring === '1p' || p.wiring === 'wye';
+    return p.wiring === '1p' || p.wiring === 'delta';
+  });
+
+  const plans = allowed.map(p => {
+    const capKw = pduCapacityKw(p, env.V, env.derate);
+    const fullKw = pduFullKw(p, env.V);
+    const byPower = Math.ceil(sideKw / capKw);
+    const outletCap = server.psuConn === 'C19' ? p.c19 : (p.c13 + p.c19);
+    const byOutlet = Math.ceil((server.psuConn === 'C19' ? c19NeedPerSide : c13NeedPerSide) / Math.max(outletCap, 1));
+    const perSide = Math.max(byPower, byOutlet, 1);
+    const total = perSide * sides;
+    const loadPct = (sideKw / perSide) / fullKw * 100;
+    const uUsed = p.u * total;
+    const zeroUOver = p.u === 0 && perSide > 2;
+    let status, cls;
+    if (loadPct <= env.derate * 100 + 0.01) { status = '✓ 安全'; cls = 'badge-ok'; }
+    else if (loadPct <= 95) { status = '⚠ 接近上限'; cls = 'badge-warn'; }
+    else { status = '✗ 超載'; cls = 'badge-danger'; }
+    if (zeroUOver) { status = '⚠ 0U 空間不足'; cls = 'badge-warn'; }
+    return { pdu: p, perSide, total, loadPct, uUsed, zeroUOver, status, cls,
+      ok: loadPct <= env.derate * 100 + 0.01 && !zeroUOver };
+  });
+
+  // Rank: ok first → fewest total → 0U before 1U → Basic before S&M → lowest rating
+  plans.sort((a, b) =>
+    (b.ok - a.ok) || (a.total - b.total) || (a.pdu.u - b.pdu.u) ||
+    (a.pdu.cat.includes('Basic') ? -1 : 1) - (b.pdu.cat.includes('Basic') ? -1 : 1) ||
+    (a.pdu.rated - b.pdu.rated));
+
+  const rec = plans.find(pl => pl.ok) || null;
+  return { totalW, totalAmp, sideKw, sides, sideShare, psuPerSide, c19NeedPerSide, plans, rec };
+}
+
+function calculate() {
+  const server = getServer();
+  const qty = parseInt($('qty').value);
+  const env = {
+    phase: $('phaseEnv').value,
+    V: parseInt($('voltage').value),
+    redundancy: $('redundancy').value,
+    derate: parseFloat($('derating').value),
+    dT: parseInt($('deltaT').value),
+    rackDepth: parseInt($('rackDepth').value)
+  };
+
+  const r = planFor(server, qty, env);
+  const totalKw = r.totalW / 1000;
+  const btuh = r.totalW * 3.412;
+  const rt = btuh / 12000;
+  const cmh = 3.07 * r.totalW / env.dT;
+  const cfm = cmh / 1.699;
+  const uServers = server.u * qty;
+  const pduU = r.rec ? r.rec.uUsed : 0;
+  const uTotal = uServers + pduU;
+  const pduKg = r.rec ? r.rec.total * r.rec.pdu.kg : 0;
+  const totalKg = RACK_WEIGHT + server.weight * qty + pduKg;
+
+  /* --- Summary --- */
+  $('summaryRow').innerHTML = `
+    <div class="summary-stat"><div class="stat-value">${fmt(totalKw)} kW</div><div class="stat-label">總功率 (Worst Case)</div></div>
+    <div class="summary-stat"><div class="stat-value">${fmt(r.totalAmp)} A</div><div class="stat-label">總電流 @${env.V}V</div></div>
+    <div class="summary-stat"><div class="stat-value">${fmt(btuh / 1000)}k</div><div class="stat-label">BTU/hr</div></div>
+    <div class="summary-stat"><div class="stat-value">${fmt(rt)} RT</div><div class="stat-label">冷凍噸</div></div>
+    <div class="summary-stat"><div class="stat-value">${fmt(cmh, 0)}</div><div class="stat-label">冷風需求 m³/h (ΔT${env.dT}°C)</div></div>`;
+  $('summaryRow2').innerHTML = `
+    <div class="summary-stat"><div class="stat-value">${fmt(cfm, 0)}</div><div class="stat-label">CFM</div></div>
+    <div class="summary-stat"><div class="stat-value">${uTotal}U / ${RACK_U}U</div><div class="stat-label">空間 (含 1U PDU)</div></div>
+    <div class="summary-stat"><div class="stat-value">${fmt(totalKg, 0)} kg</div><div class="stat-label">滿載總重 (含櫃體)</div></div>
+    <div class="summary-stat"><div class="stat-value">${fmt(server.weight * qty, 0)} kg</div><div class="stat-label">伺服器重量小計</div></div>
+    <div class="summary-stat"><div class="stat-value">${qty} × ${server.name}</div><div class="stat-label">${server.psuCount}× PSU/台 · ${server.psuConn} 出口</div></div>`;
+
+  /* --- Load notes --- */
+  const loadNotes = [];
+  const perPsuFail = server.amp / r.psuPerSide;
+  if (server.psuConn === 'C19' && perPsuFail > 16)
+    loadNotes.push({ t: 'danger', m: `單側失效時每顆 PSU 電流約 ${fmt(perPsuFail)}A，超過 C19 出口 16A 額定（亦超過 PSU 額定）。此機型 AC 組態無法以一半 PSU 承載全載 — 請改選冗餘模式「單側僅承載 60%」並向客戶說明。` });
+  if (server.psuConn === 'C13' && perPsuFail > 10)
+    loadNotes.push({ t: 'warn', m: `單側失效時每顆 PSU 電流約 ${fmt(perPsuFail)}A，超過 C13 出口 10A 額定，請改用 C19 出口或確認 PSU 配置。` });
+  if (SERVERS[selectedModel].psuNote) loadNotes.push({ t: 'warn', m: SERVERS[selectedModel].psuNote });
+  if (uTotal > RACK_U) loadNotes.push({ t: 'danger', m: `總空間需求 ${uTotal}U 已超過 42U，請減少台數或分櫃。` });
+  if (totalKg > 900) loadNotes.push({ t: 'warn', m: `滿載總重約 ${fmt(totalKg, 0)} kg，請機房確認高架地板點載重與靜載重（一般每塊地板 1,000–1,500 kg/m²）以及搬運路徑、電梯載重。` });
+  if (totalKw > 30) loadNotes.push({ t: 'warn', m: `單櫃功率密度 ${fmt(totalKw)} kW 已超過一般氣冷機房（8–15 kW/櫃）甚多，建議採冷熱通道封閉 + 盲板，並評估後門熱交換器 (RDHX) 或 in-row cooling。` });
+  else if (totalKw > 15) loadNotes.push({ t: 'info', m: `單櫃功率密度 ${fmt(totalKw)} kW，建議採冷熱通道封閉與盲板，確保冷風供應充足。` });
+  $('loadNotes').innerHTML = loadNotes.map(n =>
+    `<div class="note-box ${n.t}"><strong>${n.t === 'danger' ? '警告' : n.t === 'warn' ? '注意' : '提示'}：</strong>${n.m}</div>`).join('');
+
+  /* --- Recommendation --- */
+  if (r.rec) {
+    const p = r.rec;
+    $('recCard').innerHTML = `
+      <div class="rec-card">
+        <div class="rec-head">推薦方案</div>
+        <div class="rec-main">${p.pdu.name} × ${p.total} 條 <span class="badge badge-accent">${p.pdu.pn}</span></div>
+        <div class="rec-detail">
+          ${r.sides === 2 ? `A / B 每側 ${p.perSide} 條` : `單路 ${p.perSide} 條`} ·
+          每 PDU 負載率 ${fmt(p.loadPct)}%（失效承載情境）·
+          上游需 ${p.total} 個 ${p.pdu.circuit}（${p.pdu.inConn}）·
+          ${p.pdu.u === 0 ? '0U 側掛不佔 U 空間' : `佔用 ${p.uUsed}U 機櫃空間`}
+        </div>
+      </div>`;
+  } else {
+    $('recCard').innerHTML = `<div class="note-box danger"><strong>警告：</strong>目前的供電環境下沒有單一型號 PDU 方案可滿足需求（0U 側掛空間或容量不足），請減少台數、分櫃，或改用三相更高電流環境。</div>`;
+  }
+
+  /* --- Alternatives table --- */
+  $('altBody').innerHTML = r.plans.map(pl => `
+    <tr class="${r.rec && pl.pdu.id === r.rec.pdu.id ? 'rec-row' : ''}">
+      <td>${pl.pdu.name}<br><span class="pn">${pl.pdu.pn} · ${pl.pdu.cat}</span></td>
+      <td>${r.sides === 2 ? pl.perSide + ' 條' : '—'}</td>
+      <td>${pl.total} 條</td>
+      <td>${pl.pdu.u === 0 ? '0U' : pl.uUsed + 'U'}</td>
+      <td style="font-family:var(--font-mono)">${fmt(pl.loadPct)}%</td>
+      <td style="font-family:var(--font-mono)">${server.psuConn === 'C19' ? r.c19NeedPerSide + '/' + pl.pdu.c19 : '—'}</td>
+      <td><span class="badge ${pl.cls}">${pl.status}</span></td>
+    </tr>`).join('');
+
+  const pduNotes = [];
+  if (env.phase === 'wye') pduNotes.push({ t: 'info', m: '三相 WYE PDU 需三相四線 (3P+N+E) 220/380V 迴路。單相 PDU 可接於 WYE 系統的單相分路，多條時請平均分配 R/S/T 三相。' });
+  if (env.phase === 'delta') pduNotes.push({ t: 'warn', m: 'Delta 環境下三相 WYE 型 PDU 無法使用（無中性線）。Delta PDU 出口電壓為相間 220V。' });
+  if (env.phase === '1p') pduNotes.push({ t: 'info', m: '單相環境僅能使用單相 PDU；高密度 GPU 機型建議向機房申請三相供電以減少迴路數。' });
+  $('pduNotes').innerHTML = pduNotes.map(n =>
+    `<div class="note-box ${n.t}"><strong>提示：</strong>${n.m}</div>`).join('');
+
+  /* --- Per-qty table --- */
+  let qtyRows = '';
+  for (let n = 1; n <= qty; n++) {
+    const rn = planFor(server, n, env);
+    const kw = rn.totalW / 1000;
+    const rtN = rn.totalW * 3.412 / 12000;
+    if (rn.rec) {
+      qtyRows += `<tr>
+        <td><strong>${n} 台</strong></td>
+        <td style="font-family:var(--font-mono)">${fmt(kw)} kW</td>
+        <td>${rn.rec.pdu.name}<br><span class="pn">${rn.rec.pdu.pn}</span></td>
+        <td>${rn.rec.total} 條${rn.sides === 2 ? `（每側 ${rn.rec.perSide}）` : ''}</td>
+        <td style="font-family:var(--font-mono)">${fmt(rtN)} RT</td>
+        <td><span class="badge ${rn.rec.cls}">${rn.rec.status}</span></td></tr>`;
+    } else {
+      qtyRows += `<tr><td><strong>${n} 台</strong></td>
+        <td style="font-family:var(--font-mono)">${fmt(kw)} kW</td>
+        <td colspan="3">無單一型號可行方案</td>
+        <td><span class="badge badge-danger">✗ 需分櫃/調整</span></td></tr>`;
+    }
+  }
+  $('qtyBody').innerHTML = qtyRows;
+
+  /* --- Facility checklist --- */
+  const depthOk = env.rackDepth >= 1200;
+  const netFront = server.netLoc === 'front';
+  const items = [];
+  if (r.rec) {
+    items.push(['供電迴路', `${r.rec.total} 個獨立 ${r.rec.pdu.circuit}，插座 ${r.rec.pdu.inConn}，每迴路專用斷路器（斷路器額定 = PDU 輸入額定）`]);
+    items.push(['PDU 配置', `${r.rec.pdu.name}（${r.rec.pdu.pn}）× ${r.rec.total}${r.sides === 2 ? `，A/B 各 ${r.rec.perSide} 條` : ''}；${r.rec.pdu.groups}`]);
+  } else {
+    items.push(['供電迴路', '目前組合無單一型號方案，請調整後再產生清單']);
+  }
+  items.push(['電源線材', server.psuConn === 'C19'
+    ? `每台 ${server.psuCount} 條 C19–C20 電源線（共 ${server.psuCount * qty} 條），PSU 建議奇偶分接 A/B PDU`
+    : `每台 ${server.psuCount} 條 C13–C14 電源線（共 ${server.psuCount * qty} 條），PSU 建議奇偶分接 A/B PDU`]);
+  items.push(['機櫃規格', `標準 19" 42U，深度 ${env.rackDepth}mm${depthOk ? '（符合建議）' : ' — 伺服器深 ' + server.depth + 'mm，含線材與 0U PDU 空間不足，強烈建議改用 1200mm 深機櫃或加裝 rear extension kit'}`]);
+  items.push(['Extension Kit', (netFront
+    ? `網路接口在前方：前方需預留佈線空間，建議 front extension kit 或前門與機身間 ≥150mm 線材空間（注意不可阻擋進風）`
+    : `網路接口在後方：後方需容納電源 + 網路線，${depthOk ? '1200mm 機櫃一般足夠' : '建議 rear extension kit'}`) ]);
+  items.push(['承重', `滿載約 ${fmt(totalKg, 0)} kg（櫃體約 ${RACK_WEIGHT}kg + 伺服器 ${fmt(server.weight * qty, 0)}kg + PDU 約 ${fmt(pduKg, 0)}kg）；請確認高架地板載重、搬運路徑與電梯限重（單台 ${server.weight}kg${server.weight > 50 ? '，需 lift 工具上架' : ''}）`]);
+  items.push(['散熱需求', `${fmt(totalKw)} kW / ${fmt(btuh / 1000)}k BTU/hr / ${fmt(rt)} RT；冷風量 ≥ ${fmt(cmh, 0)} m³/h（${fmt(cfm, 0)} CFM，ΔT ${env.dT}°C）；前進風後排風，建議冷熱通道封閉 + 盲板`]);
+  items.push(['環境條件', `ASHRAE A2：進風 10–35°C（建議 18–27°C）、濕度 20–80% 非凝結；GPU 滿載組態請依 Lenovo thermal rules 確認進風上限`]);
+  items.push(['佈線面', netFront ? '網路佈線於冷通道（前方），電源於熱通道（後方）— 請規劃前方走線槽' : '網路與電源皆於熱通道（後方）']);
+  $('facilityList').innerHTML = items.map(i =>
+    `<li><span class="cl-label">${i[0]}：</span><span>${i[1]}</span></li>`).join('');
+
+  /* --- Copy text --- */
+  const envName = { wye: '三相四線 WYE 220/380V', '1p': '單相 220V', delta: '三相三線 Delta 220V' }[env.phase];
+  lastFacilityText =
+`【機櫃電力與散熱需求摘要】
+配置：${qty} × Lenovo ThinkSystem ${server.name}（${server.mtm}），每台 ${server.psuCount}× PSU
+供電環境：${envName}，${env.redundancy === 'single' ? '單路' : 'A+B 雙路'}供電
+---
+總功率（Worst Case）：${fmt(totalKw)} kW / ${fmt(r.totalAmp)} A @${env.V}V
+PDU：${r.rec ? `${r.rec.pdu.name}（${r.rec.pdu.pn}）× ${r.rec.total} 條${r.sides === 2 ? `（A/B 各 ${r.rec.perSide}）` : ''}` : '待確認'}
+上游迴路：${r.rec ? `${r.rec.total} 個獨立 ${r.rec.pdu.circuit}，插座 ${r.rec.pdu.inConn}` : '待確認'}
+電源線：${server.psuCount * qty} 條 ${server.psuConn === 'C19' ? 'C19–C20' : 'C13–C14'}
+---
+散熱：${fmt(btuh / 1000)}k BTU/hr（${fmt(rt)} RT）
+冷風量：≥ ${fmt(cmh, 0)} m³/h（${fmt(cfm, 0)} CFM，ΔT ${env.dT}°C），建議冷熱通道封閉
+機櫃：19" 42U × 深度 ${env.rackDepth}mm，使用 ${uTotal}U${netFront ? '，網路接口於前方（需前方佈線空間）' : ''}
+滿載重量：約 ${fmt(totalKg, 0)} kg（請確認地板載重與搬運路徑）
+環境：ASHRAE A2，建議進風 18–27°C
+---
+資料來源：Lenovo LESC Worst Case Max / Lenovo Press LP1884、LP1556`;
+
+  $('results').classList.add('show');
+  
+}
+
+/* --- Copy button --- */
+$('btnCopy').addEventListener('click', () => {
+  const done = ok => { $('copyStatus').textContent = ok ? '已複製 ✓' : '複製失敗，請手動選取'; setTimeout(() => $('copyStatus').textContent = '', 2500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastFacilityText).then(() => done(true)).catch(() => done(false));
+  } else done(false);
+});
+
+/* --- Catalog --- */
+$('catalogBody').innerHTML = PDUS.map(p => `
+  <tr>
+    <td>${p.cat}</td>
+    <td>${p.name}<br><span class="pn">${p.pn}</span></td>
+    <td>${p.inConn}<br><span class="pn">${p.wiring === '1p' ? '單相' : p.wiring === 'wye' ? '三相 WYE' : '三相 Delta'} ${p.rated}A</span></td>
+    <td>${p.wiring === '1p' && p.id === 'b1p32' ? `${p.c13}× C13 + ${p.c19}× C19` : p.id === 'sm1p32' ? `${p.c13}× C13 + ${p.c19}× C19` : `${p.c13}× C13/C15 + ${p.c19}× C13/C15/C19 combo`}</td>
+    <td style="font-family:var(--font-mono)">${fmt(pduFullKw(p, 220))} kW</td>
+  </tr>`).join('');
+
+$('btnCalc').addEventListener('click', calculate);
+
+renderModelControls();
+calculate();
+</script>
+
+</body></html>

@@ -1,0 +1,1338 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="台灣地區 AI Factory 規劃經驗整理。個人筆記，非原廠官方文件。">
+      
+      
+      
+        <link rel="canonical" href="https://joshua-lai22.github.io/ai-factory-kb/289/software/">
+      
+      
+        <link rel="prev" href="../cooling/">
+      
+      
+        <link rel="next" href="../scaling/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>8. 軟體平台 - Hybrid AI Factory 知識庫</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+TC:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans TC";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/kb.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="AI Factory KB">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#軟體平台" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="Hybrid AI Factory 知識庫" class="md-header__button md-logo" aria-label="Hybrid AI Factory 知識庫" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hybrid AI Factory 知識庫
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. 軟體平台
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="red"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="red"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Hybrid AI Factory 知識庫" class="md-nav__button md-logo" aria-label="Hybrid AI Factory 知識庫" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Hybrid AI Factory 知識庫
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid AI 289
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hybrid AI 289
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 什麼是 Hybrid AI 289
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Use case 與 AI workload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 模型選擇與 LLM sizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 算力：289 節點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 網路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 儲存
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power-rack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 電力與機櫃
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 散熱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 軟體平台
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 軟體平台
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#客戶常問的問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        客戶常問的問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        軟體的六個層次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#官方的兩套堆疊" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        官方的兩套堆疊
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        台灣常見的三條路線
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="台灣常見的三條路線">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        路線一：開源自組
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#路線二red-hat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        路線二：Red Hat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#路線三nvidia-ai-enterprise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        路線三：NVIDIA AI Enterprise
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#三條路線的對照" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三條路線的對照
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#不管走哪條路線都會用到的元件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不管走哪條路線都會用到的元件
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        軟體對硬體規劃的影響
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#經驗法則" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        經驗法則
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸閱讀" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸閱讀
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 由小到大的擴展路徑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 匿名參考架構
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#客戶常問的問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        客戶常問的問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        軟體的六個層次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#官方的兩套堆疊" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        官方的兩套堆疊
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        台灣常見的三條路線
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="台灣常見的三條路線">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        路線一：開源自組
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#路線二red-hat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        路線二：Red Hat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#路線三nvidia-ai-enterprise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        路線三：NVIDIA AI Enterprise
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#三條路線的對照" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三條路線的對照
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#不管走哪條路線都會用到的元件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不管走哪條路線都會用到的元件
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        軟體對硬體規劃的影響
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#經驗法則" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        經驗法則
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸閱讀" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸閱讀
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="軟體平台">軟體平台<a class="headerlink" href="#軟體平台" title="Permanent link">&para;</a></h1>
+<p>硬體到位之後，要有軟體把它變成可以用的 AI 服務：安裝與管理節點、排程 GPU、部署模型、監控運作。這一章說明軟體的分層、三條常見的路線，以及各自適合的情況。</p>
+<h2 id="客戶常問的問題">客戶常問的問題<a class="headerlink" href="#客戶常問的問題" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#layers">買了硬體，還要買哪些軟體？</a></li>
+<li><a href="#open">全部用開源可以嗎？</a></li>
+<li><a href="#routes">Red Hat 跟 NVIDIA AI Enterprise 怎麼選？</a></li>
+<li><a href="#impact">軟體會影響硬體規劃嗎？</a></li>
+</ul>
+<h2 id="layers">軟體的六個層次<a class="headerlink" href="#layers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>層次</th>
+<th>做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>硬體管理</td>
+<td>遠端開關機、韌體更新、硬體監控</td>
+</tr>
+<tr>
+<td>作業系統</td>
+<td>節點上的 Linux</td>
+</tr>
+<tr>
+<td>容器平台</td>
+<td>用 Kubernetes 部署與管理工作</td>
+</tr>
+<tr>
+<td>叢集管理</td>
+<td>佈建節點、統一設定、監控整個叢集</td>
+</tr>
+<tr>
+<td>AI 工作排程</td>
+<td>分配 GPU 給不同的使用者與工作</td>
+</tr>
+<tr>
+<td>AI 軟體</td>
+<td>推論引擎、模型服務、開發工具</td>
+</tr>
+</tbody>
+</table>
+<h2 id="官方的兩套堆疊">官方的兩套堆疊<a class="headerlink" href="#官方的兩套堆疊" title="Permanent link">&para;</a></h2>
+<p>Lenovo Press 的 289 文件列出兩套驗證過的組合：</p>
+<table>
+<thead>
+<tr>
+<th>層次</th>
+<th>Kubernetes 加 BCM</th>
+<th>Red Hat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>硬體管理</td>
+<td>XClarity One</td>
+<td>XClarity One</td>
+</tr>
+<tr>
+<td>作業系統</td>
+<td>Ubuntu Server</td>
+<td>Red Hat CoreOS</td>
+</tr>
+<tr>
+<td>容器平台</td>
+<td>Upstream Kubernetes</td>
+<td>Red Hat OpenShift</td>
+</tr>
+<tr>
+<td>AI 工作排程</td>
+<td>Run:ai</td>
+<td>OpenShift AI 或 Run:ai</td>
+</tr>
+<tr>
+<td>叢集管理</td>
+<td>NVIDIA Base Command Manager</td>
+<td>OpenShift 管理介面</td>
+</tr>
+<tr>
+<td>AI 軟體</td>
+<td>NVIDIA AI Enterprise</td>
+<td>NVIDIA AI Enterprise</td>
+</tr>
+</tbody>
+</table>
+<p>另外有 Red Hat 與 NVIDIA 的聯合方案 Red Hat AI Factory with NVIDIA，把 Red Hat AI Enterprise 與 NVIDIA AI Enterprise 合成一個以節點計價的產品。</p>
+<p>每個節點本身都有 XClarity Controller，可以做基本的遠端管理。</p>
+<h2 id="routes">台灣常見的三條路線<a class="headerlink" href="#routes" title="Permanent link">&para;</a></h2>
+<h3 id="open">路線一：開源自組<a class="headerlink" href="#open" title="Permanent link">&para;</a></h3>
+<p>Ubuntu、Kubernetes、NVIDIA GPU Operator，加上 vLLM 或 SGLang 當推論引擎，直接部署開源模型。監控用 Prometheus 與 Grafana。</p>
+<ul>
+<li><strong>優點。</strong> 沒有軟體授權費，元件可以自由更換，跟得上最新的模型與引擎。</li>
+<li><strong>代價。</strong> 整合、升級與除錯都要自己來，出問題沒有單一的支援窗口。</li>
+<li><strong>適合。</strong> 研發單位、概念驗證、已經有 Kubernetes 維運能力的團隊。</li>
+</ul>
+<h3 id="路線二red-hat">路線二：Red Hat<a class="headerlink" href="#路線二red-hat" title="Permanent link">&para;</a></h3>
+<p>Red Hat OpenShift 當容器平台，OpenShift AI（Red Hat AI）提供模型服務、開發環境與 GPU 管理。</p>
+<ul>
+<li><strong>優點。</strong> 有企業級的支援與生命週期管理，許多企業原本就在用 OpenShift，維運團隊熟悉。</li>
+<li><strong>代價。</strong> 需要訂閱授權，版本與元件的選擇跟著 Red Hat 的節奏。</li>
+<li><strong>適合。</strong> 正式上線的環境、需要明確支援窗口的企業。這是目前台灣正式環境最常見的選擇。</li>
+</ul>
+<h3 id="路線三nvidia-ai-enterprise">路線三：NVIDIA AI Enterprise<a class="headerlink" href="#路線三nvidia-ai-enterprise" title="Permanent link">&para;</a></h3>
+<p>NVIDIA Base Command Manager 負責佈建，Run:ai 排程 GPU，NIM 提供包裝好的模型服務。</p>
+<ul>
+<li><strong>優點。</strong> 與 NVIDIA 硬體整合最緊密，NIM 讓模型部署變得很快，是官方參考架構的預設堆疊。</li>
+<li><strong>代價。</strong> 以 GPU 計的授權費用，需要額外的管理節點。</li>
+<li><strong>適合。</strong> 想用 NIM 與 NVIDIA 整套工具、重視原廠最佳化的團隊。台灣目前採用的客戶相對少。</li>
+</ul>
+<p>三條路線可以混搭。例如用 Red Hat OpenShift 當平台，上面跑 vLLM 與開源模型，是很常見的組合。</p>
+<h2 id="三條路線的對照">三條路線的對照<a class="headerlink" href="#三條路線的對照" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>開源自組</th>
+<th>Red Hat</th>
+<th>NVIDIA AI Enterprise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作業系統</td>
+<td>Ubuntu</td>
+<td>RHEL、Red Hat CoreOS</td>
+<td>Ubuntu</td>
+</tr>
+<tr>
+<td>容器平台</td>
+<td>Upstream Kubernetes</td>
+<td>OpenShift</td>
+<td>Upstream Kubernetes</td>
+</tr>
+<tr>
+<td>叢集管理</td>
+<td>自行整合</td>
+<td>OpenShift</td>
+<td>Base Command Manager</td>
+</tr>
+<tr>
+<td>GPU 排程</td>
+<td>Kubernetes 原生機制或開源排程器</td>
+<td>OpenShift AI</td>
+<td>Run:ai</td>
+</tr>
+<tr>
+<td>模型服務</td>
+<td>vLLM、SGLang</td>
+<td>OpenShift AI 內建，或自帶 vLLM</td>
+<td>NIM</td>
+</tr>
+<tr>
+<td>授權</td>
+<td>無</td>
+<td>訂閱</td>
+<td>以 GPU 計</td>
+</tr>
+<tr>
+<td>支援</td>
+<td>社群</td>
+<td>Red Hat</td>
+<td>NVIDIA</td>
+</tr>
+<tr>
+<td>額外的管理節點</td>
+<td>3 個 control plane</td>
+<td>3 個 control plane</td>
+<td>3 個 control plane 加 BCM 節點</td>
+</tr>
+</tbody>
+</table>
+<h2 id="不管走哪條路線都會用到的元件">不管走哪條路線都會用到的元件<a class="headerlink" href="#不管走哪條路線都會用到的元件" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>NVIDIA GPU Operator。</strong> 在 Kubernetes 上自動安裝驅動程式與相關元件。</li>
+<li><strong>NVIDIA Network Operator。</strong> 管理高速網卡與 RDMA 設定，有 E-W 網路時需要。</li>
+<li><strong>推論引擎。</strong> vLLM 與 SGLang 是大型開源模型最常用的兩個，另有 TensorRT-LLM。</li>
+<li><strong>KV cache 管理。</strong> LMCache 這類工具負責快取重用與分層，見<a href="../storage/#kv">儲存章節</a>。</li>
+<li><strong>監控。</strong> GPU 的使用率、溫度與功耗，加上模型服務的延遲與吞吐。</li>
+<li><strong>網路監控。</strong> 有 SN5610 時，可以用 NVIDIA NetQ 觀察 E-W 網路。</li>
+</ul>
+<h2 id="impact">軟體對硬體規劃的影響<a class="headerlink" href="#impact" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Service node 的數量。</strong> 走 OpenShift 不需要 Base Command Manager 的管理節點；走 BCM 則要多 1 到 2 台。見<a href="../compute/#service">算力章節</a>。</li>
+<li><strong>N-S 網路與 DPU。</strong> 要用 DPU 的多租戶與安全功能，軟體也要能支援並實際啟用，否則 DPU 只是比較貴的網卡。</li>
+<li><strong>儲存協定。</strong> 模型服務怎麼掛載模型、要不要用 RDMA，會影響儲存與網卡的選擇。</li>
+<li><strong>授權年限。</strong> 軟體訂閱的年限最好跟硬體保固對齊，一起編預算。</li>
+</ol>
+<h2 id="經驗法則">經驗法則<a class="headerlink" href="#經驗法則" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>正式環境選有支援的路線，研發環境可以開源。</strong> 同一個客戶兩種並存很常見。</li>
+<li><strong>維運人力才是真正的限制。</strong> 選一條團隊接得住的路線，比選功能最多的重要。</li>
+<li><strong>Control plane 用客戶既有的虛擬化平台。</strong> 三台 VM 就夠，不必另購實體機。</li>
+<li><strong>先把支援邊界講清楚。</strong> 硬體、作業系統、容器平台、模型，各自由誰負責，寫進專案文件。</li>
+<li><strong>模型與推論引擎更新很快。</strong> 平台選定之後，預留定期升級推論引擎的流程。</li>
+</ul>
+<h2 id="延伸閱讀">延伸閱讀<a class="headerlink" href="#延伸閱讀" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://lenovopress.lenovo.com/lp2311-lenovo-hybrid-ai-software-platform">Lenovo Hybrid AI Software Platform（LP2311）</a>：各層軟體元件的官方建議。</li>
+<li><a href="https://lenovopress.lenovo.com/lp2286-lenovo-hybrid-ai-289-platform-guide">Lenovo Hybrid AI 289 Platform Guide（LP2286）</a>：AI Software Stack 一節。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../cooling/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 7. 散熱">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                7. 散熱
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../scaling/" class="md-footer__link md-footer__link--next" aria-label="下一頁: 9. 由小到大的擴展路徑">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                9. 由小到大的擴展路徑
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      個人經驗整理，非 Lenovo 官方文件。規格與料號以 Lenovo Press 為準。
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/sizer.js"></script>
+      
+        <script src="../../assets/javascripts/embed.js"></script>
+      
+    
+  </body>
+</html>
