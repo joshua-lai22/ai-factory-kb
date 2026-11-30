@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{# 手機「加入主畫面」用的圖示與名稱。圖檔在 docs/assets/images/。 #}
+{% block extrahead %}
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ 'assets/images/apple-touch-icon.png' | url }}">
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  <meta name="apple-mobile-web-app-title" content="AI Factory KB">
+{% endblock %}
