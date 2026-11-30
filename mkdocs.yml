@@ -5,7 +5,10 @@ copyright: 個人經驗整理，非 Lenovo 官方文件。規格與料號以 Len
 
 theme:
   name: material
+  custom_dir: overrides
   language: zh-TW
+  logo: assets/images/logo.svg
+  favicon: assets/images/favicon.png
   font:
     text: Noto Sans TC
     code: IBM Plex Mono
